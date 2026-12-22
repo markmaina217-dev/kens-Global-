@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kenswed Global Talent Portal | International Workforce Deployment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+     <header>
+    <a class="brand" href="#top" aria-label="Kenswed Global home">
+      <img src="Kensed Global Workforce Logo.png" alt="Kenswed Global — Recruit, Deploy, Support Worldwide">
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primaryNav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="primaryNav" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#jobs">Jobs</a>
+      <a href="#cohorts">Talent</a>
+      <a href="#welfare">Worker Support</a>
+      <button class="nav-login" type="button" data-open-login>Log in</button>
+      <a class="nav-cta" href="#hire">Employer access <span aria-hidden="true">→</span></a>
+    </nav>
+  </header>
+  <section class="hero">
+    <div class="hero-content">
+      <span class="eyebrow"><span class="eyebrow-dot"></span> KENYAN SKILLS. GLOBAL OPPORTUNITY.</span>
+      <h1>Connecting Global<br><span>Opportunities with Skilled Talent.</span></h1>
+      <p>Kenswed Global connects qualified workers with verified international employers while providing transparent recruitment, secure deployment and continuous worker welfare support.</p>
+      <div class="hero-actions">
+        <a href="#jobs" class="btn">Browse international jobs <span aria-hidden="true">→</span></a>
+        <button class="text-link hero-register" type="button" data-open-register>Register as a candidate <span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="hero-note"><span class="note-check" aria-hidden="true">✓</span> Verified credentials · Confident deployment · Ongoing worker support</div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="art-orbit orbit-one"></div>
+      <div class="art-orbit orbit-two"></div>
+      <div class="art-glow"></div>
+      <div class="art-card">
+        <span class="art-label">TALENT, READY TO GO</span>
+        <div class="art-avatars"><span>PL</span><span>EL</span><span>HC</span><span>+2</span></div>
+        <strong>People who power progress.</strong>
+        <span class="art-caption">Trained in Kenya. Ready for the world.</span>
+      </div>
+      <span class="floating-tag tag-top"><span></span> Trade-tested</span>
+      <span class="floating-tag tag-bottom">KENYA <span aria-hidden="true">→</span> WORLD</span>
+    </div>
+  </section>
+
+  <div class="impact-strip" aria-label="Talent portal overview">
+    <div><strong>125</strong><span>Available graduates</span></div>
+    <div><strong>04</strong><span>Specialist cohorts</span></div>
+    <div><strong>03</strong><span>Clear hiring steps</span></div>
+    <p>Built on practical skills<br>and real opportunity.</p>
+  </div>
+
+  <section id="about" class="about-section">
+    <div class="about-copy">
+      <span class="section-kicker">ABOUT KENSWED GLOBAL</span>
+      <h2>Recruitment built on<br><span>trust and accountability.</span></h2>
+      <p>We connect skilled people with verified employers through a transparent, ethical and security-led international recruitment process.</p>
+      <div class="value-grid">
+        <article><span>01</span><h3>Our mission</h3><p>To create safe, transparent routes for skilled talent to access verified global opportunities.</p></article>
+        <article><span>02</span><h3>Our vision</h3><p>A world where international workers are respected, protected and supported throughout their journey.</p></article>
+        <article><span>03</span><h3>Our commitment</h3><p>Ethical recruitment, accountable deployment and confidential welfare support.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="jobs" class="jobs-section">
+    <div class="section-title">
+      <span class="section-kicker">SEARCH OPPORTUNITIES</span>
+      <h2>Find work that takes you<br><span>further.</span></h2>
+      <p>Explore verified international roles and prepare your application.</p>
+    </div>
+    <form class="job-search" id="jobSearch">
+      <label><span>Job title or skill</span><input id="jobQuery" type="search" placeholder="Solar technician, caregiver..."></label>
+      <label><span>Destination</span><select id="countryFilter"><option value="all">All countries</option><option>United Arab Emirates</option><option>Saudi Arabia</option><option>Qatar</option><option>Germany</option></select></label>
+      <button type="submit" class="btn">Search jobs <span aria-hidden="true">→</span></button>
+    </form>
+    <div class="job-grid" id="jobGrid">
+      <article class="job-card" data-country="Saudi Arabia" data-keywords="plumbing pipefitting construction">
+        <div class="job-card-head"><span class="job-type">Construction</span><button type="button" aria-label="Save Plumbing Foreman role">♡</button></div>
+        <h3>Plumbing Foreman</h3><p class="job-location">Saudi Arabia · Riyadh</p>
+        <div class="job-meta"><span>SAR 3,800–5,200</span><span>24 months</span></div>
+        <p>Minimum 3 years experience · NITA Trade Test preferred</p>
+        <button type="button" class="job-apply" data-open-register>Apply now</button>
+      </article>
+      <article class="job-card" data-country="United Arab Emirates" data-keywords="solar electrical technician">
+        <div class="job-card-head"><span class="job-type">Renewable Energy</span><button type="button" aria-label="Save Solar Technician role">♡</button></div>
+        <h3>Solar PV Technician</h3><p class="job-location">United Arab Emirates · Dubai</p>
+        <div class="job-meta"><span>AED 2,800–4,000</span><span>2 years</span></div>
+        <p>PV installation experience · Valid electrical certification</p>
+        <button type="button" class="job-apply" data-open-register>Apply now</button>
+      </article>
+      <article class="job-card" data-country="Qatar" data-keywords="caregiver healthcare nursing">
+        <div class="job-card-head"><span class="job-type">Healthcare</span><button type="button" aria-label="Save Live-in Caregiver role">♡</button></div>
+        <h3>Live-in Caregiver</h3><p class="job-location">Qatar · Doha</p>
+        <div class="job-meta"><span>QAR 2,500–3,200</span><span>24 months</span></div>
+        <p>Elder care experience · BLS and first aid certification</p>
+        <button type="button" class="job-apply" data-open-register>Apply now</button>
+      </article>
+      <article class="job-card" data-country="Germany" data-keywords="painting decorator interior">
+        <div class="job-card-head"><span class="job-type">Finishing</span><button type="button" aria-label="Save Industrial Painter role">♡</button></div>
+        <h3>Industrial Painter</h3><p class="job-location">Germany · Frankfurt</p>
+        <div class="job-meta"><span>EUR 2,400–3,100</span><span>18 months</span></div>
+        <p>Surface preparation · Industrial spray painting experience</p>
+        <button type="button" class="job-apply" data-open-register>Apply now</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="countries-section">
+    <div class="section-title"><span class="section-kicker">COUNTRIES & INDUSTRIES</span><h2>Global reach.<br><span>Specialist expertise.</span></h2></div>
+    <div class="country-grid">
+      <article><strong>UAE</strong><span>Construction · Energy · Hospitality</span></article>
+      <article><strong>Saudi Arabia</strong><span>Construction · Industrial Services</span></article>
+      <article><strong>Qatar</strong><span>Healthcare · Construction · Hospitality</span></article>
+      <article><strong>Germany</strong><span>Skilled Trades · Manufacturing</span></article>
+    </div>
+  </section>
+    
+<section id="cohorts">
+    <div class="section-title">
+      <span class="section-kicker">MEET THE TALENT</span>
+      <h2>Skills that move<br><span>the world forward.</span></h2>
+      <p>Filter by technical specialization to view available graduates</p>
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All Trades</button>
+       <button class="filter-btn" type="button" data-filter="construction" aria-pressed="false">Plumbing & Painting</button>
+      <button class="filter-btn" type="button" data-filter="energy" aria-pressed="false">Solar & Electrical</button>
+      <button class="filter-btn" type="button" data-filter="healthcare" aria-pressed="false">Caregiving</button>
+    </div>
+    <div class="talent-grid" id="talentGrid">
+      <div class="card" data-category="construction">
+        <div>
+          <span class="badge">NITA Grade I - III Certified</span>
+          <h3>Plumbing & Pipefitting Cohort</h3>
+          <p><strong>Available Candidates:</strong> 35 Graduates</p>
+          <ul>
+            <li>Commercial & residential piping systems</li>
+            <li>Blueprint reading & safety compliance</li>
+            <li>Valid passports & medical clearance ready</li>
+          </ul>
+        </div>
+        <a href="#hire" class="btn" data-trade="Plumbing & Pipefitting">Inquire Cohort</a>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card" data-category="construction">
+        <div>
+          <span class="badge">Trade-Tested & Verified</span>
+          <h3>Painting & Interior Decoration</h3>
+          <p><strong>Available Candidates:</strong> 28 Graduates</p>
+          <ul>
+            <li>Industrial spray painting & surface prep</li>
+            <li>Decorative finishes & waterproofing</li>
+            <li>English proficient & OSHA trained</li>
+          </ul>
+        </div>
+        <a href="#hire" class="btn" data-trade="Painting & Decoration">Inquire Cohort</a>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card" data-category="energy">
+        <div>
+          <span class="badge">EPRA / KNEC Certified</span>
+          <h3>Solar Hybrid & Electrical Techs</h3>
+          <p><strong>Available Candidates:</strong> 22 Graduates</p>
+          <ul>
+            <li>Off-grid & hybrid PV system installation</li>
+            <li>Industrial wiring & fault diagnostics</li>
+            <li>Hands-on practical lab hours verified</li>
+          </ul>
+        </div>
+        <a href="#hire" class="btn" data-trade="Solar & Electrical">Inquire Cohort</a>
+      </div>
+<div class="card" data-category="healthcare">
+        <div>
+          <span class="badge">First Aid & Care Certified</span>
+          <h3>Certified Healthcare Caregivers</h3>
+          <p><strong>Available Candidates:</strong> 40 Graduates</p>
+          <ul>
+            <li>Elderly & home-based patient support</li>
+            <li>Basic life support (BLS) & vital monitoring</li>
+            <li>Good Conduct & medical fitness verified</li>
+          </ul>
+        </div>
+        <a href="#hire" class="btn" data-trade="Healthcare Caregiving">Inquire Cohort</a>
+      </div>
+    </div>
+    <div class="cohort-callout">
+        <div>
+          <span class="callout-icon" aria-hidden="true">✦</span>
+          <div>
+            <strong>Looking for a specific mix of skills?</strong>
+            <p>Tell us the role, destination and number of people you need. We can help identify a suitable cohort.</p>
+          </div>
+        </div>
+        <a href="#hire" class="callout-link">Share your requirements <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="section-title">
+        <span class="section-kicker">FROM BRIEF TO PLACEMENT</span>
+        <h2>A straightforward way<br><span>to hire with confidence.</span></h2>
+        <p>Work with the college and its NEA-licensed recruitment partners through each stage.</p>
+    </div>
+    <div class="process-grid">
+        <article class="process-card">
+          <span class="process-number">01</span>
+          <span class="process-icon" aria-hidden="true">⌕</span>
+          <h3>Share your requirements</h3>
+          <p>Tell us the roles, destination, team size, skills and expected start date so we can understand your hiring needs.</p>
+        </article>
+        <article class="process-card">
+          <span class="process-number">02</span>
+          <span class="process-icon" aria-hidden="true">✓</span>
+          <h3>Assess and shortlist</h3>
+          <p>Arrange practical trade assessments at the Ngong campus or by live video, then identify candidates for your team.</p>
+        </article>
+        <article class="process-card">
+          <span class="process-number">03</span>
+          <span class="process-icon" aria-hidden="true">↗</span>
+          <h3>Coordinate deployment</h3>
+          <p>Work with NEA-licensed recruitment partners on required documentation, contracts, orientation and travel arrangements.</p>
+        </article>
+    </div>
+  </section>
+
+  <section id="welfare">
+    <div class="welfare-layout">
+      <div class="welfare-content">
+        <span class="section-kicker">SUPPORTED BEYOND DEPLOYMENT</span>
+        <h2>Worker welfare,<br><span>handled with care.</span></h2>
+        <p>Deployed workers receive a confidential route to report workplace concerns, salary delays, contract issues, accommodation problems or emergencies.</p>
+        <a class="btn welfare-report-link" href="worker.html">Worker: report a challenge <span aria-hidden="true">→</span></a>
+        <ul class="welfare-list">
+          <li><span aria-hidden="true">01</span><div><strong>Confidential reporting</strong><p>Authorized welfare personnel handle each report according to assigned permissions.</p></div></li>
+          <li><span aria-hidden="true">02</span><div><strong>Clear case follow-up</strong><p>Reports move through investigation, worker contact, escalation and resolution.</p></div></li>
+          <li><span aria-hidden="true">03</span><div><strong>Emergency alerts</strong><p>Critical reports can trigger immediate notifications for prompt action.</p></div></li>
+        </ul>
+      </div>
+      <aside class="welfare-card" aria-label="Worker welfare privacy notice">
+        <span class="welfare-shield" aria-hidden="true">✓</span>
+        <span class="welfare-label">STRICT PRIVACY</span>
+        <h3>Protected from unauthorized access.</h3>
+        <p>Employers and recruitment partners must not access worker welfare reports. Only authorized welfare staff and administrators can view assigned cases.</p>
+        <div class="welfare-status"><span></span> Confidential case support</div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="faqs">
+    <div class="section-title">
+        <span class="section-kicker">GOOD TO KNOW</span>
+        <h2>Questions employers<br><span>often ask.</span></h2>
+        <p>A few details to help you plan your next hiring step.</p>
+    </div>
+    <div class="faq-list">
+        <details>
+          <summary>Can we assess candidates before making a decision?</summary>
+          <p>Yes. Practical trade assessments can be arranged at the Kenswed campus in Ngong or through a live video evaluation.</p>
+        </details>
+        <details>
+          <summary>How are credentials and documents checked?</summary>
+          <p>The deployment process includes verification of relevant trade certificates, good-conduct documentation, passports and required medical checks.</p>
+        </details>
+        <details>
+          <summary>Who supports overseas deployment?</summary>
+          <p>Visa and deployment coordination is handled in partnership with NEA-licensed recruitment agencies. Requirements vary by destination and role.</p>
+        </details>
+        <details>
+          <summary>What information should I include in a request?</summary>
+          <p>Share the job location, trade or position, approximate team size, desired start date and key job requirements. This helps identify a suitable cohort.</p>
+        </details>
+    </div>
+  </section>
+
+  <section id="hire">
+    <div class="section-title">
+        <span class="section-kicker">START A CONVERSATION</span>
+        <h2>Tell us who you<br><span>are looking for.</span></h2>
+        <p>Give us a few details about your hiring needs so we can point you toward the right cohort.</p>
+    </div>
+
+    <div class="hire-layout">
+        <aside class="hire-aside">
+          <span class="aside-kicker">A USEFUL FIRST BRIEF</span>
+          <h3>Help us understand the role.</h3>
+          <p>The more context you can share, the easier it is to identify a relevant trade cohort.</p>
+          <ul>
+            <li><span>01</span> Destination and work location</li>
+            <li><span>02</span> Role, skills and experience</li>
+            <li><span>03</span> Team size and target start date</li>
+          </ul>
+          <div class="partner-note"><span aria-hidden="true">i</span><p>International recruitment and deployment should be coordinated with appropriately licensed recruitment partners.</p></div>
+        </aside>
+        <div class="employer-box">
+          <form id="recruitmentForm">
+            <div class="form-intro">
+              <strong>Employer talent request</strong>
+              <span>Fields marked with * are required.</span>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="company">Company / agency name *</label>
+                <input type="text" id="company" name="company" autocomplete="organization" required>
+              </div>
+              <div class="form-group">
+                <label for="email">Work email *</label>
+                <input type="email" id="email" name="email" autocomplete="email" required>
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone number *</label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" required>
+              </div>
+              <div class="form-group">
+                <label for="destination">Destination country *</label>
+                <input type="text" id="destination" name="destination" placeholder="Country of placement" required>
+              </div>
+              <div class="form-group">
+                <label for="position">Trade / position *</label>
+                <input type="text" id="position" name="position" placeholder="e.g. Solar electrician" required>
+              </div>
+              <div class="form-group">
+                <label for="cohortSize">Number of hires</label>
+                <select id="cohortSize" name="cohortSize">
+                  <option value="">Select a range</option>
+                  <option>1–10 people</option>
+                  <option>11–25 people</option>
+                  <option>26–50 people</option>
+                  <option>More than 50</option>
+                  <option>Not sure yet</option>
+                </select>
+              </div>
+              <div class="form-group form-group-wide">
+                <label for="startDate">Target start date</label>
+                <input type="text" id="startDate" name="startDate" placeholder="Month / year or flexible">
+              </div>
+              <div class="form-group form-group-wide">
+                <label for="description">Job requirements and experience </label>
+                <textarea id="description" name="description" rows="4" placeholder="Describe the work, required skills, experience, and any other important details." required></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn">Prepare request <span aria-hidden="true">→</span></button>
+            <p class="form-note">This website demo does not send or store requests yet.</p>
+            <p id="formMessage" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact-section">
+    <div>
+      <span class="section-kicker">CONTACT KENSWED GLOBAL</span>
+      <h2>Start the conversation.</h2>
+      <p>Speak with our recruitment, employer or candidate support teams.</p>
+    </div>
+    <div class="contact-grid">
+      <a href="mailto:info@kenswedglobal.com"><span>Email</span><strong>info@kenswedglobal.com</strong></a>
+      <a href="tel:+254700000000"><span>Telephone</span><strong>+254 700 000 000</strong></a>
+      <a href="https://wa.me/254700000000" target="_blank" rel="noopener"><span>WhatsApp</span><strong>Chat with support</strong></a>
+    </div>
+  </section>
+
+  <div class="portal-modal" id="portalModal" role="dialog" aria-modal="true" aria-labelledby="portalTitle" hidden>
+    <div class="portal-modal-backdrop" data-close-modal></div>
+    <div class="portal-panel">
+      <button class="modal-close" type="button" aria-label="Close portal" data-close-modal>×</button>
+      <span class="section-kicker">KENSWED GLOBAL PORTAL</span>
+      <h2 id="portalTitle">Welcome</h2>
+      <div class="portal-tabs" role="tablist">
+        <button type="button" class="active" data-portal-tab="login" role="tab">Log in</button>
+        <button type="button" data-portal-tab="candidate" role="tab">Candidate</button>
+        <button type="button" data-portal-tab="employer" role="tab">Employer</button>
+      </div>
+      <form id="portalForm" class="portal-form">
+        <div class="portal-fields">
+          <label class="employer-only" hidden>Company name<input name="company" type="text" autocomplete="organization"></label>
+          <label>Full name / account name<input name="name" type="text" autocomplete="name" required></label>
+          <label>Email address<input name="email" type="email" autocomplete="email" required></label>
+          <label class="password-field">Password<input name="password" type="password" autocomplete="current-password" minlength="8" required></label>
+          <p class="security-note">Demo interface only. Authentication, MFA and secure backend services require configuration.</p>
+        </div>
+        <button type="submit" class="btn" id="portalSubmit">Continue <span aria-hidden="true">→</span></button>
+        <p id="portalMessage" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <a class="footer-brand" href="#top">Kenswed <span>Global</span></a>
+    <p>Recruit · Deploy · Support Worldwide</p>
+    <a class="footer-link" href="#cohorts">Explore cohorts</a>
+    <a class="footer-link" href="dashboard.html">Demo dashboard</a>
+    <a href="#top" class="back-to-top">Back to top ↑</a>
+  </footer>
+  <script src="java.js"></script>
+</body> 
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kenswed Global Super Administrator demo dashboard.">
+  <title>Kenswed Global | Super Admin Dashboard Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-body" data-dashboard-module="overview">
+  <aside class="dashboard-sidebar">
+    <a class="brand dashboard-brand" href="index.html"><img src="Kensed Global Workforce Logo.png" alt="Kenswed Global home"></a>
+    <div class="sidebar-role"><span>DEMO WORKSPACE</span><strong>Super Administrator</strong></div>
+    <nav id="adminNavigation" aria-label="Super Administrator dashboard navigation">
+      <a class="active" href="dashboard.html" data-module="overview" aria-current="page"><span>⌂</span>Dashboard</a>
+      <a href="admin/staff.html" data-module="staff"><span>♙</span>Staff Management</a>
+      <a href="admin/candidates.html" data-module="candidates"><span>◉</span>Candidates</a>
+      <a href="admin/employers.html" data-module="employers"><span>▦</span>Employers</a>
+      <a href="admin/recruitment.html" data-module="recruitment"><span>◎</span>Recruitment</a>
+      <a href="admin/job-requests.html" data-module="job-requests"><span>▤</span>Job Requests</a>
+      <a href="admin/documents.html" data-module="documents"><span>✓</span>Document Verification</a>
+      <a href="admin/interviews.html" data-module="interviews"><span>◇</span>Interviews</a>
+      <a href="admin/offers.html" data-module="offers"><span>✦</span>Employment Offers</a>
+      <a href="admin/deployment.html" data-module="deployment"><span>↗</span>Deployment Management</a>
+      <a href="admin/welfare.html" data-module="welfare" class="welfare-nav"><span>♡</span>Worker Welfare <i>3</i></a>
+      <a href="admin/finance.html" data-module="finance"><span>$</span>Financial Management</a>
+      <a href="admin/notifications.html" data-module="notifications"><span>!</span>Notifications</a>
+      <a href="admin/reports.html" data-module="reports"><span>▥</span>Reports & Analytics</a>
+      <a href="admin/audit.html" data-module="audit"><span>≡</span>Audit Logs</a>
+      <a href="admin/settings.html" data-module="settings"><span>⚙</span>System Settings</a>
+    </nav>
+    <a class="sidebar-home" href="index.html">← Public website</a>
+  </aside>
+
+  <main class="dashboard-main">
+    <header class="dashboard-header">
+      <div>
+        <span>SUPER ADMINISTRATOR · DEMO DATA</span>
+        <h1 id="dashboardGreeting">Global operations overview</h1>
+      </div>
+      <div class="dashboard-actions">
+        <button type="button" aria-label="Open notifications" data-go="notifications">♢<i></i></button>
+        <div class="admin-avatar" aria-label="Super Administrator">SA</div>
+      </div>
+    </header>
+    <div class="dashboard-demo-banner"><strong>Demonstration workspace</strong><span>Sample information only. No real candidate, employer, payment or welfare records are connected.</span></div>
+    <div id="moduleView" aria-live="polite"></div>
+    <div class="dashboard-toast" id="dashboardToast" role="status" aria-live="polite"></div>
+  </main>
+  <script src="dashboard.js"></script>
+</body>
+</html>

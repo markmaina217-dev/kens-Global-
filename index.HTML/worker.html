@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Worker welfare support and challenge reporting portal for Kenswed Global.">
+  <title>Worker Support | Kenswed Global</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="worker-page">
+  <header class="worker-header">
+    <a class="brand" href="index.html" aria-label="Kenswed Global home">
+      <img src="Kensed Global Workforce Logo.png" alt="Kenswed Global">
+    </a>
+    <a class="worker-home-link" href="index.html#welfare">← Back to worker support</a>
+  </header>
+
+  <main>
+    <section class="worker-hero">
+      <div>
+        <span class="section-kicker">KENSWED GLOBAL · WORKER SUPPORT</span>
+        <h1>You deserve to<br><span>be heard and supported.</span></h1>
+        <p>Use this confidential reporting form to tell our welfare team about a workplace or wellbeing challenge.</p>
+        <div class="worker-trust"><span aria-hidden="true">✓</span> Reports are intended for authorized welfare personnel only.</div>
+      </div>
+      <aside class="worker-help-card">
+        <span class="worker-help-mark" aria-hidden="true">♡</span>
+        <h2>Need urgent help?</h2>
+        <p>If you are in immediate danger, contact local emergency services or a trusted person near you first.</p>
+        <strong>SOS reporting does not replace local emergency services.</strong>
+      </aside>
+    </section>
+
+    <section class="worker-form-section">
+      <div class="worker-form-intro">
+        <span class="section-kicker">CONFIDENTIAL WORKER REPORT</span>
+        <h2>Tell us what happened.</h2>
+        <p>Share only information needed to help us understand and respond. Fields marked * are required.</p>
+      </div>
+
+      <form class="worker-report-form" id="workerReportForm">
+        <div class="worker-form-grid">
+          <label>Worker ID *
+            <input name="workerId" type="text" autocomplete="off" placeholder="Your Kenswed worker ID" required>
+          </label>
+          <label>Country of deployment *
+            <input name="country" type="text" autocomplete="country-name" placeholder="Country where you are working" required>
+          </label>
+          <label>Challenge category *
+            <select name="category" required>
+              <option value="">Choose a category</option>
+              <option>Delayed or unpaid salary</option>
+              <option>Contract concern</option>
+              <option>Harassment or discrimination</option>
+              <option>Abuse or personal safety</option>
+              <option>Unsafe working conditions</option>
+              <option>Accommodation or food</option>
+              <option>Restricted movement or passport concern</option>
+              <option>Medical emergency</option>
+              <option>Other workplace challenge</option>
+            </select>
+          </label>
+          <label>Urgency level *
+            <select name="urgency" id="reportUrgency" required>
+              <option value="">Choose urgency</option>
+              <option>Low</option>
+              <option>Medium</option>
+              <option>High</option>
+              <option value="Critical / Emergency SOS">Critical / Emergency SOS</option>
+            </select>
+          </label>
+          <p class="emergency-inline" id="emergencyNotice" hidden>For immediate danger, contact local emergency services now. This demonstration form is not monitored and does not replace emergency services.</p>
+          <label>Employer reference <span class="optional-label">Optional</span>
+            <input name="employerReference" type="text" placeholder="Company or employer name">
+          </label>
+          <label>When did this happen? <span class="optional-label">Optional</span>
+            <input name="incidentDate" type="date">
+          </label>
+          <label class="worker-wide">Describe the challenge *
+            <textarea name="description" rows="6" minlength="20" placeholder="Tell us what happened, where it happened, and what support you need." required></textarea>
+          </label>
+          <label class="worker-wide">Supporting files <span class="optional-label">Optional · images, audio or documents</span>
+            <input name="evidence" type="file" accept="image/*,audio/*,.pdf,.doc,.docx" multiple>
+            <small>Demo only: files remain in your browser and are not uploaded or saved.</small>
+          </label>
+          <label>Preferred way to contact you *
+            <select name="contactMethod" required>
+              <option value="">Choose a contact method</option>
+              <option>Phone call</option>
+              <option>SMS</option>
+              <option>WhatsApp</option>
+              <option>Email</option>
+            </select>
+          </label>
+          <label>Safe contact details *
+            <input name="contactDetails" type="text" placeholder="Phone number or email" required>
+          </label>
+        </div>
+
+        <div class="location-consent">
+          <label class="consent-check">
+            <input id="locationConsent" type="checkbox">
+            <span>I consent to share my device location with the welfare team for this report. This is optional.</span>
+          </label>
+          <button type="button" class="location-button" id="locationButton" disabled>Attach my location</button>
+          <span id="locationStatus" role="status" aria-live="polite">Location has not been shared.</span>
+          <input type="hidden" name="location" id="reportLocation">
+        </div>
+
+        <label class="consent-check report-consent">
+          <input name="acknowledgement" type="checkbox" required>
+          <span>I understand this demonstration form does not securely send or save my report. I will contact Kenswed Global directly for real assistance.</span>
+        </label>
+
+        <div class="worker-form-actions">
+          <a class="worker-cancel" href="index.html#welfare">Cancel</a>
+          <button type="submit" class="btn">Prepare report <span aria-hidden="true">→</span></button>
+        </div>
+        <p class="worker-form-result" id="workerFormMessage" role="status" aria-live="polite"></p>
+      </form>
+
+      <p class="worker-privacy-note"><strong>Privacy:</strong> In the production platform, worker reports must only be available to assigned, authorized welfare personnel. Do not include highly sensitive details in this demo.</p>
+    </section>
+  </main>
+
+  <footer class="worker-footer">
+    <a class="footer-brand" href="index.html">Kenswed <span>Global</span></a>
+    <p>Recruitment with Transparency. Deployment with Accountability. Worker Welfare with Confidentiality.</p>
+    <a href="mailto:info@kenswedglobal.com">Contact support</a>
+  </footer>
+  <script src="worker.js"></script>
+</body>
+</html>
