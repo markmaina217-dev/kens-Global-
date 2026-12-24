@@ -92,7 +92,7 @@ function setPortalMode(mode) {
   document.querySelector(".employer-only")?.toggleAttribute("hidden", mode !== "employer");
   const nameField = document.querySelector('.portal-form input[name="name"]');
   if (nameField) nameField.parentElement.hidden = mode === "login";
-  if (portalTitle) portalTitle.textContent = mode === "login" ? "Log in to Kenswed Global" : mode === "candidate" ? "Candidate registration" : "Employer registration";
+  if (portalTitle) portalTitle.textContent = mode === "login" ? "Log in to kens Global" : mode === "candidate" ? "Candidate registration" : "Employer registration";
   if (portalSubmit) portalSubmit.innerHTML = mode === "login" ? 'Log in <span aria-hidden="true">→</span>' : 'Create demo account <span aria-hidden="true">→</span>';
   if (portalMessage) portalMessage.textContent = "";
 }

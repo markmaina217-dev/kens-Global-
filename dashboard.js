@@ -57,7 +57,7 @@ function createSidebar() {
   }).join("");
   const aside = document.createElement("aside");
   aside.className = "dashboard-sidebar";
-  aside.innerHTML = `<a class="brand dashboard-brand" href="../index.html"><img src="../Kensed Global Workforce Logo.png" alt="Kenswed Global home"></a>
+  aside.innerHTML = `<a class="brand dashboard-brand" href="../index.html"><img src="../kens Global Workforce Logo.png" alt="kens Global home"></a>
     <div class="sidebar-role"><span>DEMO WORKSPACE</span><strong>Super Administrator</strong></div>
     <nav id="adminNavigation" aria-label="Super Administrator dashboard navigation">${navItems}</nav>
     <a class="sidebar-home" href="../index.html">← Public website</a>`;
@@ -329,7 +329,7 @@ function renderSettings() {
       <section class="settings-card">
         <span class="section-kicker">ORGANIZATION</span><h2>Platform settings</h2>
         <form id="settingsForm" class="settings-form">
-          <label>Organization name<input value="Kenswed Global" name="organization"></label>
+          <label>Organization name<input value="kens Global" name="organization"></label>
           <label>Default timezone<select name="timezone"><option>Africa/Nairobi (EAT)</option><option>UTC</option></select></label>
           <label>Default currency<select name="currency"><option>KES — Kenyan Shilling</option><option>USD — US Dollar</option></select></label>
           <label class="settings-toggle"><input type="checkbox" checked> Require MFA for privileged accounts</label>
@@ -363,7 +363,7 @@ function exportRows(key) {
   const downloadUrl = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
   const anchor = document.createElement("a");
   anchor.href = downloadUrl;
-  anchor.download = `kenswed-${key}-demo.csv`;
+  anchor.download = `kens-${key}-demo.csv`;
   anchor.click();
   URL.revokeObjectURL(downloadUrl);
   showToast("Downloaded the visible sample records. No live data was exported.");
