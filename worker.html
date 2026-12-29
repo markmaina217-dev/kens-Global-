@@ -1,11 +1,11 @@
-b!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta name="auth-base-url" content="http://127.0.0.1:8000">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Worker welfare support and challenge reporting portal for Kens Global.">
-  <title>Worker Support | Kens Global</title>
+  <meta name="description" content="Worker welfare support and challenge reporting portal for KensGlobal.">
+  <title>Worker Support | KensGlobal</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body id="top" class="worker-page">
@@ -16,7 +16,7 @@ b!DOCTYPE html>
     <a tabindex="-1" href="mailto:info@kenswedglobal.com">info@kenswedglobal.com</a><a tabindex="-1" href="index.html#welfare">Contact support</a><a tabindex="-1" href="tel:+254700000000">+254 700 000 000</a><span>Ethical recruitment. Verified employers.</span><span>NEA-licensed partners</span>
   </div></div></div>
   <div class="header-main">
-    <a class="brand home-brand" href="index.html#top" aria-label="Kens Global home"><span class="home-brand-mark" aria-hidden="true">K</span><span class="home-brand-copy"><strong>KENS GLOBAL</strong><small>WORKFORCE</small></span></a>
+    <a class="brand home-brand" href="index.html#top" aria-label="KensGlobal home"><span class="home-brand-mark" data-site-media-slot="brand-mark" aria-hidden="true">K</span><span class="home-brand-copy"><strong>KENSGLOBAL</strong><small>WORKFORCE</small></span></a>
     <form class="header-search" id="headerSearch" role="search"><label class="visually-hidden" for="headerSearchQuery">Search verified jobs, trades, or destination countries</label><input id="headerSearchQuery" name="q" type="search" placeholder="Search verified jobs, trades, or destination countries..."><button type="submit">Search</button></form>
     <div class="header-actions"><a class="nav-login" href="http://127.0.0.1:8000/login" data-auth-path="/login">Log in</a><a class="header-hire" href="http://127.0.0.1:8000/register?role=employer" data-auth-path="/register?role=employer">Hire Talent</a></div>
     <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primaryNav"><span></span><span></span><span></span></button>
@@ -29,17 +29,17 @@ b!DOCTYPE html>
   <main>
     <section class="worker-hero">
       <div>
-        <span class="section-kicker">KENS GLOBAL · WORKER SUPPORT</span>
+        <span class="section-kicker">KENSGLOBAL · WORKER SUPPORT</span>
         <h1>You deserve to<br><span>be heard and supported.</span></h1>
         <p>Use this confidential reporting form to tell our welfare team about a workplace or wellbeing challenge.</p>
         <div class="worker-trust"><span aria-hidden="true">✓</span> Reports are intended for authorized welfare personnel only.</div>
       </div>
-      baside class="worker-help-card">
+      <aside class="worker-help-card">
         <span class="worker-help-mark" aria-hidden="true">♡</span>
         <h2>Need urgent help?</h2>
         <p>If you are in immediate danger, contact local emergency services or a trusted person near you first.</p>
         <strong>SOS reporting does not replace local emergency services.</strong>
-      b/aside>
+      </aside>
     </section>
 
     <section class="worker-form-section">
@@ -58,27 +58,27 @@ b!DOCTYPE html>
             <input name="country" type="text" autocomplete="country-name" placeholder="Country where you are working" required>
           </label>
           <label>Challenge category *
-            bselect name="category" required>
-              boption value="">Choose a categoryb/option>
-              boption>Delayed or unpaid salaryb/option>
-              boption>Contract concernb/option>
-              boption>Harassment or discriminationb/option>
-              boption>Abuse or personal safetyb/option>
-              boption>Unsafe working conditionsb/option>
-              boption>Accommodation or foodb/option>
-              boption>Restricted movement or passport concernb/option>
-              boption>Medical emergencyb/option>
-              boption>Other workplace challengeb/option>
-            b/select>
+            <select name="category" required>
+              <option value="">Choose a category</option>
+              <option>Delayed or unpaid salary</option>
+              <option>Contract concern</option>
+              <option>Harassment or discrimination</option>
+              <option>Abuse or personal safety</option>
+              <option>Unsafe working conditions</option>
+              <option>Accommodation or food</option>
+              <option>Restricted movement or passport concern</option>
+              <option>Medical emergency</option>
+              <option>Other workplace challenge</option>
+            </select>
           </label>
           <label>Urgency level *
-            bselect name="urgency" id="reportUrgency" required>
-              boption value="">Choose urgencyb/option>
-              boption>Lowb/option>
-              boption>Mediumb/option>
-              boption>Highb/option>
-              boption value="Critical / Emergency SOS">Critical / Emergency SOSb/option>
-            b/select>
+            <select name="urgency" id="reportUrgency" required>
+              <option value="">Choose urgency</option>
+              <option>Low</option>
+              <option>Medium</option>
+              <option>High</option>
+              <option value="Critical / Emergency SOS">Critical / Emergency SOS</option>
+            </select>
           </label>
           <p class="emergency-inline" id="emergencyNotice" hidden>For immediate danger, contact local emergency services now. This demonstration form is not monitored and does not replace emergency services.</p>
           <label>Employer reference <span class="optional-label">Optional</span>
@@ -88,20 +88,20 @@ b!DOCTYPE html>
             <input name="incidentDate" type="date">
           </label>
           <label class="worker-wide">Describe the challenge *
-            btextarea name="description" rows="6" minlength="20" placeholder="Tell us what happened, where it happened, and what support you need." required>b/textarea>
+            <textarea name="description" rows="6" minlength="20" placeholder="Tell us what happened, where it happened, and what support you need." required></textarea>
           </label>
           <label class="worker-wide">Supporting files <span class="optional-label">Optional · images, audio or documents</span>
             <input name="evidence" type="file" accept="image/*,audio/*,.pdf,.doc,.docx" multiple>
             <small>Demo only: files remain in your browser and are not uploaded or saved.</small>
           </label>
           <label>Preferred way to contact you *
-            bselect name="contactMethod" required>
-              boption value="">Choose a contact methodb/option>
-              boption>Phone callb/option>
-              boption>SMSb/option>
-              boption>WhatsAppb/option>
-              boption>Emailb/option>
-            b/select>
+            <select name="contactMethod" required>
+              <option value="">Choose a contact method</option>
+              <option>Phone call</option>
+              <option>SMS</option>
+              <option>WhatsApp</option>
+              <option>Email</option>
+            </select>
           </label>
           <label>Safe contact details *
             <input name="contactDetails" type="text" placeholder="Phone number or email" required>
@@ -120,7 +120,7 @@ b!DOCTYPE html>
 
         <label class="consent-check report-consent">
           <input name="acknowledgement" type="checkbox" required>
-          <span>I understand this demonstration form does not securely send or save my report. I will contact Kens Global directly for real assistance.</span>
+          <span>I understand this demonstration form does not securely send or save my report. I will contact KensGlobal directly for real assistance.</span>
         </label>
 
         <div class="worker-form-actions">
@@ -138,11 +138,11 @@ b!DOCTYPE html>
     <div class="site-footer-inner">
       <div class="footer-top">
         <div class="footer-identity">
-          <a class="footer-brand" href="index.html#top">Kens <span>Global</span></a>
+          <a class="footer-brand" href="index.html#top">KensGlobal</a>
           <p>Recruit · Deploy · Support Worldwide</p>
           <p class="footer-description">Connecting skilled Kenyan professionals with verified employers around the world.</p>
         </div>
-        <nav class="footer-nav" aria-label="Explore Kens Global">
+        <nav class="footer-nav" aria-label="Explore KensGlobal">
           <h2 class="footer-heading">Explore</h2>
           <a href="jobs.html#jobs">Job opportunities</a>
           <a href="index.html#cohorts">Talent cohorts</a>
@@ -150,7 +150,7 @@ b!DOCTYPE html>
         </nav>
         <nav class="footer-nav" aria-label="Company links">
           <h2 class="footer-heading">Company</h2>
-          <a href="about.html">About Kens Global</a>
+          <a href="about.html">About KensGlobal</a>
           <a href="#top">Worker support</a>
         </nav>
         <div class="footer-contact">
@@ -161,12 +161,13 @@ b!DOCTYPE html>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 Kens Global Workforce. All rights reserved.</span>
+        <span>© 2026 KensGlobal Workforce. All rights reserved.</span>
         <a href="#top" class="back-to-top">Back to top</a>
       </div>
     </div>
   </footer>
   <script src="java.js"></script>
   <script src="worker.js"></script>
+  <script src="site-media.js" defer></script>
 </body>
 </html>

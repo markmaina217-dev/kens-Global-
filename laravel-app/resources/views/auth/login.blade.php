@@ -1,20 +1,20 @@
 @extends('layouts.app')
 
-@section('title', 'Sign in | Kens Global Workforce')
+@section('title', 'Sign in | KensGlobal Workforce')
 
 @section('content')
 <main class="flex min-h-screen items-center justify-center px-4 py-12 sm:px-6">
     <section class="w-full max-w-md">
-        <a href="{{ route('login') }}" class="mb-8 flex items-center justify-center gap-3" aria-label="Kens Global Workforce sign in">
+        <a href="{{ route('login') }}" class="mb-8 flex items-center justify-center gap-3" aria-label="KensGlobal Workforce sign in">
             <span class="grid size-12 place-items-center rounded-2xl bg-slate-950 text-xl font-black text-amber-400">K</span>
-            <span class="text-left text-lg font-extrabold leading-tight text-slate-950">Kens Global<br><span class="text-xs font-semibold tracking-[0.2em] text-slate-500">WORKFORCE</span></span>
+            <span class="text-left text-lg font-extrabold leading-tight text-slate-950">KensGlobal<br><span class="text-xs font-semibold tracking-[0.2em] text-slate-500">WORKFORCE</span></span>
         </a>
 
         <div class="rounded-3xl border border-slate-200 bg-white p-7 shadow-xl shadow-slate-900/5 sm:p-9">
             <div class="mb-7">
                 <p class="text-sm font-bold uppercase tracking-[0.18em] text-amber-600">Welcome back</p>
-                <h1 class="mt-2 text-3xl font-black tracking-tight text-slate-950">Sign in to your account</h1>
-                <p class="mt-2 text-sm leading-6 text-slate-600">Access your opportunities, recruitment workspace, and support.</p>
+                <h1 class="mt-2 text-3xl font-black tracking-tight text-slate-950">{{ ($adminLogin ?? false) ? 'Admin sign in' : 'Sign in to your account' }}</h1>
+                <p class="mt-2 text-sm leading-6 text-slate-600">{{ ($adminLogin ?? false) ? 'Access the KensGlobal administration workspace.' : 'Access your opportunities, recruitment workspace, and support.' }}</p>
             </div>
 
             @if ($errors->any())
@@ -58,7 +58,10 @@
                 </button>
             </form>
 
-            <p class="mt-7 text-center text-sm text-slate-600">New to Kens Global? <a href="{{ route('register') }}" class="font-bold text-slate-950 underline decoration-amber-400 decoration-2 underline-offset-4 hover:text-amber-700">Create an account</a></p>
+            <p class="mt-7 text-center text-sm text-slate-600">New to KensGlobal? <a href="{{ route('register') }}" class="font-bold text-slate-950 underline decoration-amber-400 decoration-2 underline-offset-4 hover:text-amber-700">Create an account</a></p>
+            @if (! ($adminLogin ?? false))
+                <p class="mt-3 text-center text-sm text-slate-600">Administrator? <a href="{{ route('admin.login') }}" class="font-bold text-slate-950 underline decoration-amber-400 underline-offset-4 hover:text-amber-700">Admin sign in</a></p>
+            @endif
         </div>
         <p class="mt-6 text-center text-xs text-slate-500">Ethical recruitment. Accountable deployment. Ongoing support.</p>
     </section>

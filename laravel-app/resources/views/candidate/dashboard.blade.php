@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Candidate dashboard | Kens Global Workforce')
+@section('title', 'Candidate dashboard | KensGlobal Workforce')
 
 @section('content')
 <div class="min-h-screen bg-slate-50">
@@ -8,7 +8,7 @@
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
             <a href="{{ route('candidate.dashboard') }}" class="flex items-center gap-3">
                 <span class="grid size-10 place-items-center rounded-xl bg-slate-950 text-lg font-black text-amber-400">K</span>
-                <span class="font-extrabold text-slate-950">Kens Global <span class="hidden font-medium text-slate-500 sm:inline">/ Candidate workspace</span></span>
+                <span class="font-extrabold text-slate-950">KensGlobal <span class="hidden font-medium text-slate-500 sm:inline">/ Candidate workspace</span></span>
             </a>
             <div class="flex items-center gap-3 sm:gap-5">
                 <span class="hidden text-sm text-slate-600 sm:block">{{ auth()->user()->name }}</span>

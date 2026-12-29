@@ -2,14 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\CompletePasswordReset;
+use App\Http\Middleware\GenericPasswordResetThrottle;
 use App\Models\User;
-use Illuminate\Auth\Events\PasswordReset;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password as PasswordBroker;
-use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password as PasswordRule;
 use Illuminate\View\View;
 
@@ -17,7 +17,12 @@ class AuthController extends Controller
 {
     public function createLogin(): View
     {
-        return view('auth.login');
+        return view('auth.login', ['adminLogin' => false]);
+    }
+
+    public function createAdminLogin(): View
+    {
+        return view('auth.login', ['adminLogin' => true]);
     }
 
     public function storeLogin(Request $request): RedirectResponse
@@ -37,6 +42,14 @@ class AuthController extends Controller
 
         /** @var User $user */
         $user = Auth::user();
+
+        if ($user->status !== 'active') {
+            Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return redirect()->route('login')->withErrors(['email' => 'This account is not active. Contact KensGlobal support.']);
+        }
 
         if (! $user->isAdmin() && ! $user->isCandidate() && ! $user->isEmployer()) {
             Auth::logout();
@@ -78,6 +91,9 @@ class AuthController extends Controller
             'role' => $validated['role'],
         ]);
 
+        $user->assignRole($validated['role'] === 'employer' ? 'employer_admin' : 'candidate');
+        app(\App\Support\AuditLogger::class)->record($request, 'account.registered', $user, ['role' => $user->role]);
+
         Auth::login($user);
         $request->session()->regenerate();
 
@@ -95,11 +111,9 @@ class AuthController extends Controller
             'email' => ['required', 'email'],
         ]);
 
-        $status = PasswordBroker::sendResetLink($validated);
+        PasswordBroker::sendResetLink($validated);
 
-        return $status === PasswordBroker::RESET_LINK_SENT
-            ? back()->with('status', __($status))
-            : back()->withErrors(['email' => __($status)]);
+        return back()->with('status', GenericPasswordResetThrottle::MESSAGE);
     }
 
     public function createResetPassword(Request $request, string $token): View
@@ -110,33 +124,40 @@ class AuthController extends Controller
         ]);
     }
 
-    public function resetPassword(Request $request): RedirectResponse
+    public function resetPassword(Request $request, CompletePasswordReset $completePasswordReset): RedirectResponse
     {
         $validated = $request->validate([
             'token' => ['required', 'string'],
             'email' => ['required', 'email'],
-            'password' => ['required', 'confirmed', PasswordRule::min(8)],
+            'password' => ['required', 'confirmed', PasswordRule::defaults()],
         ]);
 
-        $status = PasswordBroker::reset($validated, function (User $user) use ($validated): void {
-            $user->forceFill([
-                'password' => Hash::make($validated['password']),
-            ])->setRememberToken(Str::random(60));
-
-            $user->save();
-            event(new PasswordReset($user));
-        });
+        $status = $completePasswordReset($validated);
 
         return $status === PasswordBroker::PASSWORD_RESET
             ? redirect()->route('login')->with('status', __($status))
             : back()->withErrors(['email' => __($status)]);
     }
 
-    public function logout(Request $request): RedirectResponse
+    public function logout(Request $request): JsonResponse|RedirectResponse
     {
-        Auth::logout();
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
+        $token = $request->user()?->currentAccessToken();
+        if ($token && method_exists($token, 'delete')) {
+            $token->delete();
+        }
+
+        if (Auth::guard('web')->check()) {
+            Auth::guard('web')->logout();
+        }
+
+        if ($request->hasSession()) {
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+        }
+
+        if ($request->expectsJson()) {
+            return response()->json(['message' => 'Logged out successfully']);
+        }
 
         return redirect()->route('login');
     }

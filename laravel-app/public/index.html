@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="auth-base-url" content="http://127.0.0.1:8000">
+  <meta name="auth-base-url" content="">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kens Global Talent Portal | International Workforce Deployment</title>
+    <title>KensGlobal Talent Portal | International Workforce Deployment</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
@@ -28,9 +28,9 @@
       </div>
     </div>
     <div class="header-main">
-      <a class="brand home-brand" href="#top" aria-label="Kens Global home">
-        <span class="home-brand-mark" aria-hidden="true">K</span>
-        <span class="home-brand-copy"><strong>KENS GLOBAL</strong><small>WORKFORCE</small></span>
+      <a class="brand home-brand" href="#top" aria-label="KensGlobal home">
+        <span class="home-brand-mark" data-site-media-slot="brand-mark" aria-hidden="true">K</span>
+        <span class="home-brand-copy"><strong>KENSGLOBAL</strong><small>WORKFORCE</small></span>
       </a>
       <form class="header-search" id="headerSearch" role="search">
         <label class="visually-hidden" for="headerSearchQuery">Search verified jobs, trades, or destination countries</label>
@@ -38,8 +38,8 @@
         <button type="submit">Search</button>
       </form>
       <div class="header-actions">
-        <a class="nav-login" href="http://127.0.0.1:8000/login" data-auth-path="/login">Log in</a>
-        <a class="header-hire" href="http://127.0.0.1:8000/register?role=employer" data-auth-path="/register?role=employer">Hire Talent</a>
+        <a class="nav-login" href="/login" data-auth-path="/login">Log in</a>
+        <a class="header-hire" href="/register?role=employer" data-auth-path="/register?role=employer">Hire Talent</a>
       </div>
       <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primaryNav">
         <span></span><span></span><span></span>
@@ -80,20 +80,20 @@
       </div>
     </nav>
   </header>
-  <section class="hero home-hero" aria-label="Kens Global introduction">
+  <section class="hero home-hero" aria-label="KensGlobal introduction">
     <div class="hero-content">
-      <span class="eyebrow"><span class="eyebrow-dot"></span> KENS GLOBAL WORKFORCE</span>
+      <span class="eyebrow"><span class="eyebrow-dot"></span> KENSGLOBAL WORKFORCE</span>
       <h1>Skilled talent.<br><span>Global opportunity.</span></h1>
       <p>Connecting skilled Kenyan professionals with verified employers through ethical recruitment and dependable worker support.</p>
       <div class="hero-actions"><a class="btn hero-primary-action" href="#jobs">Explore opportunities <span aria-hidden="true">→</span></a><a class="text-link hero-secondary-action" href="#hire">Hire skilled talent</a></div>
       <div class="hero-note"><span class="note-check" aria-hidden="true">✓</span><span>Ethical recruitment. Accountable deployment. Ongoing support.</span></div>
     </div>
     <div class="hero-visual">
-      <iframe class="home-hero-mark" src="admin/kens-creative-mark-home-clean.html" title="Kens Global animated creative mark" allow="autoplay"></iframe>
+      <iframe data-site-media-slot="home-hero" class="home-hero-mark" src="admin/kens-creative-mark-home-clean.html" title="KensGlobal animated creative mark" allow="autoplay"></iframe>
     </div>
   </section>
-  <section class="creative-mark-section" aria-label="Kens Global creative mark">
-    <iframe class="creative-mark-frame" src="admin/kens-creative-mark.html" title="Kens Global creative mark presentation"></iframe>
+  <section class="creative-mark-section" aria-label="KensGlobal creative mark">
+    <iframe data-site-media-slot="home-feature" class="creative-mark-frame" src="admin/kens-creative-mark.html" title="KensGlobal creative mark presentation"></iframe>
   </section>
   <div class="impact-strip" aria-label="Talent portal overview">
     <div><strong>125</strong><span>Available graduates</span></div>
@@ -104,7 +104,7 @@
 
   <section id="about" class="about-section">
     <div class="about-copy">
-      <span class="section-kicker">ABOUT KENS GLOBAL</span>
+      <span class="section-kicker">ABOUT KENSGLOBAL</span>
       <h2>Recruitment built on<br><span>trust and accountability.</span></h2>
       <p>We connect skilled Kenyan professionals with verified international employers through transparent recruitment and ongoing welfare support. Our approach protects workers while helping employers find dependable, job-ready talent.</p>
     </div>
@@ -424,7 +424,7 @@
 
   <section id="contact" class="contact-section">
     <div>
-      <span class="section-kicker">CONTACT KENS GLOBAL</span>
+      <span class="section-kicker">CONTACT KENSGLOBAL</span>
       <h2>Start the conversation.</h2>
       <p>Speak with our recruitment, employer or candidate support teams.</p>
     </div>
@@ -439,11 +439,11 @@
     <div class="site-footer-inner">
       <div class="footer-top">
         <div class="footer-identity">
-          <a class="footer-brand" href="#top">Kens <span>Global</span></a>
+          <a class="footer-brand" href="#top">KensGlobal</a>
           <p>Recruit · Deploy · Support Worldwide</p>
           <p class="footer-description">Connecting skilled Kenyan professionals with verified employers around the world.</p>
         </div>
-        <nav class="footer-nav" aria-label="Explore Kens Global">
+        <nav class="footer-nav" aria-label="Explore KensGlobal">
           <h2 class="footer-heading">Explore</h2>
           <a href="#jobs">Job opportunities</a>
           <a href="#cohorts">Talent cohorts</a>
@@ -451,7 +451,7 @@
         </nav>
         <nav class="footer-nav" aria-label="Company links">
           <h2 class="footer-heading">Company</h2>
-          <a href="about.html">About Kens Global</a>
+          <a href="about.html">About KensGlobal</a>
           
           <a href="worker.html">Worker support</a>
         </nav>
@@ -463,12 +463,13 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 Kens Global Workforce. All rights reserved.</span>
+        <span>© 2026 KensGlobal Workforce. All rights reserved.</span>
         <a href="#top" class="back-to-top">Back to top</a>
       </div>
     </div>
   </footer>
   <script src="java.js"></script>
+  <script src="site-media.js" defer></script>
 </body> 
 </html>
 

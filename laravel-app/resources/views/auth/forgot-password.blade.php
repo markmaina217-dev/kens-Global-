@@ -1,13 +1,13 @@
 @extends('layouts.app')
 
-@section('title', 'Reset your password | Kens Global Workforce')
+@section('title', 'Reset your password | KensGlobal Workforce')
 
 @section('content')
 <main class="flex min-h-screen items-center justify-center px-4 py-12 sm:px-6">
     <section class="w-full max-w-md">
-        <a href="{{ route('login') }}" class="mb-8 flex items-center justify-center gap-3" aria-label="Kens Global Workforce sign in">
+        <a href="{{ route('login') }}" class="mb-8 flex items-center justify-center gap-3" aria-label="KensGlobal Workforce sign in">
             <span class="grid size-12 place-items-center rounded-2xl bg-slate-950 text-xl font-black text-amber-400">K</span>
-            <span class="text-left text-lg font-extrabold leading-tight text-slate-950">Kens Global<br><span class="text-xs font-semibold tracking-[0.2em] text-slate-500">WORKFORCE</span></span>
+            <span class="text-left text-lg font-extrabold leading-tight text-slate-950">KensGlobal<br><span class="text-xs font-semibold tracking-[0.2em] text-slate-500">WORKFORCE</span></span>
         </a>
         <div class="rounded-3xl border border-slate-200 bg-white p-7 shadow-xl shadow-slate-900/5 sm:p-9">
             <p class="text-sm font-bold uppercase tracking-[0.18em] text-amber-600">Account recovery</p>

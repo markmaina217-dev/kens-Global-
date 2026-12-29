@@ -1,6 +1,6 @@
-# Kens Global Laravel authentication
+# KensGlobal Laravel authentication
 
-This Laravel 12 application serves the Kens Global public site and provides email/password registration, sign-in, password recovery, and separate candidate, employer, and admin dashboards. The editable static page sources remain in the repository root; their serving copies are in `public/`.
+This Laravel 12 application serves the KensGlobal public site and provides email/password registration, sign-in, password recovery, and separate candidate, employer, and admin dashboards. The editable static page sources remain in the repository root; their serving copies are in `public/`.
 
 ## Local setup
 
@@ -22,11 +22,12 @@ Open `http://127.0.0.1:8000` for the public site. The login, registration, and p
 
 ## Admin sign-in
 
-- Email: `admin@example.com`
-- Password: `password`
-
-The `AdminUserSeeder` is idempotent and is called by `DatabaseSeeder`. Change this development password before deploying the app to a shared or production environment.
+Open `/admin/login`. The initial administrator is created only when `INITIAL_ADMIN_EMAIL` and `INITIAL_ADMIN_PASSWORD` are set in `.env`; run `php artisan db:seed --class=AdminUserSeeder` after setting them. The seeder does not create a public default password.
 
 Candidate registrations go to `/candidate/dashboard`; employer registrations go to `/employer/dashboard`. Admin accounts go to `/admin/dashboard`. Role middleware separates the workspaces and sends signed-in users away from login and registration pages.
 
 Password reset uses Laravel's password broker and the existing `password_reset_tokens` table. The starter `.env` uses `MAIL_MAILER=log`, so local reset links are written to `storage/logs/laravel.log`. Configure SMTP in `.env` to deliver them by email.
+
+## Google sign-in
+
+Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in `.env`. Register this exact authorized redirect URI in Google Cloud Console: `http://127.0.0.1:8000/api/auth/google/callback`. The frontend callback page is `http://127.0.0.1:5500/index.html`; successful Google sign-in returns there briefly with a Sanctum token, which the frontend removes from the address bar after storing it.

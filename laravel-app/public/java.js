@@ -142,16 +142,44 @@ window.addEventListener("resize", () => {
   // The expandable menu works at every viewport width.
 });
 
-document.querySelector("#recruitmentForm")?.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const message = document.querySelector("#formMessage");
-  if (message) {
-    message.textContent = "This website demo does not send or store requests. Connect it to a form service before collecting submissions.";
-    message.style.display = "block";
-  }
+const PUBLIC_API_BASE_URL = `${window.location.origin}/api`;
+
+document.querySelectorAll("#recruitmentForm").forEach((form) => {
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const message = form.querySelector("#formMessage") || form.querySelector('[role="status"]');
+    const values = Object.fromEntries(new FormData(form).entries());
+    const sizeMatch = String(values.cohortSize || "").match(/^(\d+)/);
+    if (message) {
+      message.textContent = "Sending your request…";
+      message.style.display = "block";
+    }
+    try {
+      const response = await fetch(`${PUBLIC_API_BASE_URL}/employer-inquiries`, {
+        method: "POST",
+        headers: { Accept: "application/json", "Content-Type": "application/json" },
+        body: JSON.stringify({
+          company_name: values.company,
+          email: values.email,
+          phone: values.phone,
+          destination_country: values.destination,
+          position: values.position,
+          workers_needed: sizeMatch ? Number(sizeMatch[1]) : null,
+          target_start_date: values.startDate || null,
+          description: values.description
+        })
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(Object.values(data.errors || {}).flat().join(" ") || data.message || "Could not send your request.");
+      if (message) message.textContent = data.message;
+      form.reset();
+    } catch (error) {
+      if (message) message.textContent = error.message || "The request could not reach KensGlobal. Please try again.";
+    }
+  });
 });
 
-const authBaseUrl = document.querySelector('meta[name="auth-base-url"]')?.content?.trim() || "http://127.0.0.1:8000";
+const authBaseUrl = document.querySelector('meta[name="auth-base-url"]')?.content?.trim() || window.location.origin;
 const authUrl = (path) => new URL(path, `${authBaseUrl.replace(/\/+$/, "")}/`).toString();
 
 document.querySelectorAll("[data-auth-path]").forEach((link) => {

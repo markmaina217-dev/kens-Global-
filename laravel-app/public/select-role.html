@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="api-base-url" content="http://127.0.0.1:8000/api">
+  <meta name="auth-login-url" content="http://127.0.0.1:8000/login">
+  <title>Choose your account type | KensGlobal</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .role-page{min-height:100vh;display:grid;place-items:center;padding:2rem 1rem;background:var(--light,#f7f8fa)}
+    .role-card{width:min(100%,34rem);padding:clamp(1.5rem,5vw,2.5rem);border:1px solid #e2e8f0;border-radius:1.25rem;background:#fff;box-shadow:0 18px 50px rgba(17,24,39,.10)}
+    .role-brand{margin-bottom:1.5rem;color:var(--primary,#111827);font-size:1rem;font-weight:800;letter-spacing:.08em}
+    .role-brand span{color:var(--accent,#e5a922)}
+    .role-card h1{margin:0 0 .5rem;color:var(--primary,#111827);font-size:clamp(1.6rem,5vw,2rem);line-height:1.2}
+    .role-card p{margin:0 0 1.5rem;color:#64748b}
+    .role-options{display:grid;grid-template-columns:1fr 1fr;gap:.875rem}
+    .role-option{min-height:3.25rem;border:0;border-radius:.75rem;background:var(--accent,#e5a922);color:#111827;font:inherit;font-weight:700;cursor:pointer}
+    .role-option:hover{filter:brightness(.96)}
+    .role-option:disabled{cursor:wait;opacity:.65}
+    .role-feedback{min-height:1.5rem;margin-top:1rem!important;color:#9f1239!important;font-size:.9rem}
+    @media(max-width:480px){.role-options{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <main class="role-page">
+    <section class="role-card" aria-labelledby="role-title">
+      <div class="role-brand">KENS<span>GLOBAL</span></div>
+      <h1 id="role-title">How would you like to continue?</h1>
+      <p>Choose the account type that best describes you.</p>
+      <div class="role-options">
+        <button class="role-option" type="button" data-role="candidate">Candidate</button>
+        <button class="role-option" type="button" data-role="employer">Employer</button>
+      </div>
+      <p class="role-feedback" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <script>
+    const API_BASE_URL = document.querySelector('meta[name="api-base-url"]').content.replace(/\/+$/, '');
+    const authToken = new URLSearchParams(window.location.search).get('token') || localStorage.getItem('auth_token');
+    const feedback = document.querySelector('.role-feedback');
+    const buttons = [...document.querySelectorAll('[data-role]')];
+    if (authToken) localStorage.setItem('auth_token', authToken);
+    window.history.replaceState({}, document.title, window.location.pathname);
+
+    if (!authToken) {
+      window.location.replace(document.querySelector('meta[name="auth-login-url"]').content);
+    } else {
+      fetch(`${API_BASE_URL}/user`, {
+        headers: { Accept: 'application/json', Authorization: `Bearer ${authToken}` },
+      }).then(async (response) => {
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.message || 'Please sign in again.');
+        const user = data.user || data;
+        localStorage.setItem('user', JSON.stringify(user));
+        if (user.role) {
+          window.location.replace(`${API_BASE_URL.replace(/\/api$/, '')}/${user.role === 'employer' || user.role === 'employer_admin' ? 'employer' : user.role === 'admin' || user.role === 'super_admin' ? 'admin' : 'candidate'}/dashboard`);
+        }
+      }).catch((error) => {
+        feedback.textContent = error.message;
+        buttons.forEach((button) => { button.disabled = true; });
+      });
+    }
+
+    buttons.forEach((button) => button.addEventListener('click', async () => {
+      buttons.forEach((item) => { item.disabled = true; });
+      feedback.textContent = 'Saving your choice…';
+      try {
+        const response = await fetch(`${API_BASE_URL}/user/role`, {
+          method: 'POST',
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${authToken}`,
+          },
+          body: JSON.stringify({ role: button.dataset.role }),
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.message || 'Could not save your choice.');
+        localStorage.setItem('user', JSON.stringify(data.user));
+        const dashboard = button.dataset.role === 'employer' ? 'employer' : 'candidate';
+        window.location.assign(`${API_BASE_URL.replace(/\/api$/, '')}/${dashboard}/dashboard`);
+      } catch (error) {
+        feedback.textContent = error.message;
+        buttons.forEach((item) => { item.disabled = false; });
+      }
+    }));
+  </script>
+</body>
+</html>
