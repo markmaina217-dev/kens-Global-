@@ -1,5 +1,82 @@
+document.addEventListener("contextmenu", (event) => event.preventDefault());
+
 const filterButtons = document.querySelectorAll(".filter-btn");
 const talentCards = document.querySelectorAll(".talent-grid .card[data-category]");
+
+const heroScenes = [...document.querySelectorAll(".hero-scene")];
+const heroCaption = document.querySelector(".caption-text");
+const heroIndex = document.querySelector(".caption-index");
+const heroCaptions = [
+  "Connecting talent to global opportunities.",
+  "Skilled Kenyan talent, ready to contribute.",
+  "Bringing employers and professionals together.",
+  "Your skills can take you further.",
+  "Ethical recruitment. Ongoing worker support.",
+  "KensGlobal · Recruit. Deploy. Support."
+];
+const hero = document.querySelector(".hero");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let heroSceneIndex = 0;
+let heroTimer = null;
+let heroInView = true;
+
+function setHeroScene(index) {
+  if (!heroScenes.length) return;
+  heroScenes.forEach((scene, sceneIndex) => {
+    scene.classList.toggle("active", sceneIndex === index);
+  });
+  heroCaption?.classList.add("is-changing");
+  window.setTimeout(() => {
+    if (heroCaption) heroCaption.textContent = heroCaptions[index];
+    if (heroIndex) heroIndex.textContent = `${String(index + 1).padStart(2, "0")} / ${String(heroScenes.length).padStart(2, "0")}`;
+    heroCaption?.classList.remove("is-changing");
+  }, 220);
+  heroSceneIndex = index;
+}
+
+function stopHeroSequence() {
+  window.clearInterval(heroTimer);
+  heroTimer = null;
+}
+
+function startHeroSequence() {
+  stopHeroSequence();
+  if (!hero || reducedMotion.matches || !heroInView || document.hidden) return;
+  heroTimer = window.setInterval(() => setHeroScene((heroSceneIndex + 1) % heroScenes.length), 6200);
+}
+
+if (heroScenes.length) {
+  if ("IntersectionObserver" in window) {
+    const heroObserver = new IntersectionObserver(([entry]) => {
+      heroInView = entry.isIntersecting;
+      heroInView ? startHeroSequence() : stopHeroSequence();
+    }, { threshold: 0.12 });
+    heroObserver.observe(hero);
+  } else startHeroSequence();
+  document.addEventListener("visibilitychange", startHeroSequence);
+  reducedMotion.addEventListener?.("change", startHeroSequence);
+}
+
+const scrollRevealTargets = document.querySelectorAll(
+  "body#top > section, body#top > .impact-strip, main > section, .job-card, .metric, .value-grid > article, .principle, .cohort, .step, .privacy, .hire-aside, .employer-box, .footer-grid > *"
+);
+
+if (scrollRevealTargets.length && "IntersectionObserver" in window && !reducedMotion.matches) {
+  const scrollRevealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.08, rootMargin: "0px 0px -5% 0px" });
+
+  scrollRevealTargets.forEach((element, index) => {
+    element.classList.add("scroll-reveal");
+    element.style.setProperty("--reveal-delay", `${(index % 4) * 65}ms`);
+    scrollRevealObserver.observe(element);
+  });
+  document.documentElement.classList.add("scroll-reveal-ready");
+}
 
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
@@ -62,11 +139,7 @@ document.addEventListener("click", (event) => {
 });
 
 window.addEventListener("resize", () => {
-  if (window.innerWidth > 640) {
-    menuToggle?.setAttribute("aria-expanded", "false");
-    menuToggle?.setAttribute("aria-label", "Open navigation menu");
-    header?.classList.remove("nav-open");
-  }
+  // The expandable menu works at every viewport width.
 });
 
 document.querySelector("#recruitmentForm")?.addEventListener("submit", (event) => {
@@ -78,50 +151,18 @@ document.querySelector("#recruitmentForm")?.addEventListener("submit", (event) =
   }
 });
 
-const portalModal = document.querySelector("#portalModal");
-const portalTitle = document.querySelector("#portalTitle");
-const portalSubmit = document.querySelector("#portalSubmit");
-const portalMessage = document.querySelector("#portalMessage");
-let portalMode = "login";
+const authBaseUrl = document.querySelector('meta[name="auth-base-url"]')?.content?.trim() || "http://127.0.0.1:8000";
+const authUrl = (path) => new URL(path, `${authBaseUrl.replace(/\/+$/, "")}/`).toString();
 
-function setPortalMode(mode) {
-  portalMode = mode;
-  document.querySelectorAll("[data-portal-tab]").forEach((tab) => {
-    tab.classList.toggle("active", tab.dataset.portalTab === mode);
-  });
-  document.querySelector(".employer-only")?.toggleAttribute("hidden", mode !== "employer");
-  const nameField = document.querySelector('.portal-form input[name="name"]');
-  if (nameField) nameField.parentElement.hidden = mode === "login";
-  if (portalTitle) portalTitle.textContent = mode === "login" ? "Log in to Kenswed Global" : mode === "candidate" ? "Candidate registration" : "Employer registration";
-  if (portalSubmit) portalSubmit.innerHTML = mode === "login" ? 'Log in <span aria-hidden="true">→</span>' : 'Create demo account <span aria-hidden="true">→</span>';
-  if (portalMessage) portalMessage.textContent = "";
-}
-
-function openPortal(mode = "login") {
-  if (!portalModal) return;
-  setPortalMode(mode);
-  portalModal.hidden = false;
-  document.body.classList.add("modal-open");
-  portalModal.querySelector("input")?.focus();
-}
-
-document.querySelectorAll("[data-open-login]").forEach((button) => button.addEventListener("click", () => openPortal("login")));
-document.querySelectorAll("[data-open-register]").forEach((button) => button.addEventListener("click", () => openPortal("candidate")));
-document.querySelectorAll("[data-portal-tab]").forEach((tab) => tab.addEventListener("click", () => setPortalMode(tab.dataset.portalTab)));
-document.querySelectorAll("[data-close-modal]").forEach((button) => button.addEventListener("click", () => {
-  if (portalModal) portalModal.hidden = true;
-  document.body.classList.remove("modal-open");
-}));
-
-document.querySelector("#portalForm")?.addEventListener("submit", (event) => {
-  event.preventDefault();
-  if (portalMessage) {
-    portalMessage.textContent = portalMode === "login"
-      ? "Demo login ready. Secure authentication and MFA require backend configuration."
-      : "Demo registration captured locally. Connect a secure backend to create accounts.";
-  }
+document.querySelectorAll("[data-auth-path]").forEach((link) => {
+  link.href = authUrl(link.dataset.authPath);
 });
-
+document.querySelectorAll("[data-open-register]").forEach((button) => {
+  button.addEventListener("click", () => window.location.assign(authUrl("/register?role=candidate")));
+});
+document.querySelectorAll("[data-open-employer-register]").forEach((button) => {
+  button.addEventListener("click", () => window.location.assign(authUrl("/register?role=employer")));
+});
 document.querySelector("#jobSearch")?.addEventListener("submit", (event) => {
   event.preventDefault();
   const query = document.querySelector("#jobQuery")?.value.trim().toLowerCase() || "";
@@ -132,6 +173,27 @@ document.querySelector("#jobSearch")?.addEventListener("submit", (event) => {
     card.hidden = !(matchesQuery && matchesCountry);
   });
 });
+
+document.querySelector("#headerSearch")?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const headerQuery = document.querySelector("#headerSearchQuery")?.value.trim() || "";
+  const jobQuery = document.querySelector("#jobQuery");
+  const jobSearch = document.querySelector("#jobSearch");
+  if (!jobQuery || !jobSearch) {
+    window.location.href = `jobs.html?q=${encodeURIComponent(headerQuery)}`;
+    return;
+  }
+  jobQuery.value = headerQuery;
+  jobSearch.requestSubmit();
+  document.querySelector("#jobs")?.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+const initialJobQuery = new URLSearchParams(window.location.search).get("q");
+if (initialJobQuery && document.querySelector("#jobQuery") && document.querySelector("#jobSearch")) {
+  document.querySelector("#jobQuery").value = initialJobQuery;
+  document.querySelector("#jobSearch").requestSubmit();
+  document.querySelector("#jobs")?.scrollIntoView({ block: "start" });
+}
 
 document.querySelectorAll(".job-card-head button").forEach((button) => {
   button.addEventListener("click", () => {

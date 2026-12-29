@@ -1,0 +1,172 @@
+b!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="auth-base-url" content="http://127.0.0.1:8000">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Worker welfare support and challenge reporting portal for Kens Global.">
+  <title>Worker Support | Kens Global</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top" class="worker-page">
+  <header class="site-header">
+  <div class="header-utility" aria-label="Contact and service information"><div class="utility-track"><div class="utility-set">
+    <a href="mailto:info@kenswedglobal.com">info@kenswedglobal.com</a><a href="index.html#welfare">Contact support</a><a href="tel:+254700000000">+254 700 000 000</a><span>Ethical recruitment. Verified employers.</span><span>NEA-licensed partners</span>
+  </div><div class="utility-set" aria-hidden="true" inert>
+    <a tabindex="-1" href="mailto:info@kenswedglobal.com">info@kenswedglobal.com</a><a tabindex="-1" href="index.html#welfare">Contact support</a><a tabindex="-1" href="tel:+254700000000">+254 700 000 000</a><span>Ethical recruitment. Verified employers.</span><span>NEA-licensed partners</span>
+  </div></div></div>
+  <div class="header-main">
+    <a class="brand home-brand" href="index.html#top" aria-label="Kens Global home"><span class="home-brand-mark" aria-hidden="true">K</span><span class="home-brand-copy"><strong>KENS GLOBAL</strong><small>WORKFORCE</small></span></a>
+    <form class="header-search" id="headerSearch" role="search"><label class="visually-hidden" for="headerSearchQuery">Search verified jobs, trades, or destination countries</label><input id="headerSearchQuery" name="q" type="search" placeholder="Search verified jobs, trades, or destination countries..."><button type="submit">Search</button></form>
+    <div class="header-actions"><a class="nav-login" href="http://127.0.0.1:8000/login" data-auth-path="/login">Log in</a><a class="header-hire" href="http://127.0.0.1:8000/register?role=employer" data-auth-path="/register?role=employer">Hire Talent</a></div>
+    <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primaryNav"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="header-nav" id="primaryNav" aria-label="Main navigation"><div class="header-nav-track"><div class="header-nav-set">
+    <a href="index.html#top">Home</a><a href="about.html">About</a><a href="jobs.html">All Opportunities</a><a href="index.html#cohorts">Verified Cohorts</a><a href="index.html#cohorts">Construction &amp; Plumbing</a><a href="index.html#cohorts">Solar &amp; Electrical</a><a href="index.html#cohorts">Healthcare &amp; Caregiving</a><a href="index.html#jobs">Hospitality</a><a href="index.html#jobs">Germany</a><a href="index.html#jobs">UAE &amp; Gulf</a><a href="worker.html" aria-current="page">Worker Welfare</a><a href="index.html#hire">Hire Talent</a>
+  </div></div></nav>
+</header>
+
+  <main>
+    <section class="worker-hero">
+      <div>
+        <span class="section-kicker">KENS GLOBAL · WORKER SUPPORT</span>
+        <h1>You deserve to<br><span>be heard and supported.</span></h1>
+        <p>Use this confidential reporting form to tell our welfare team about a workplace or wellbeing challenge.</p>
+        <div class="worker-trust"><span aria-hidden="true">✓</span> Reports are intended for authorized welfare personnel only.</div>
+      </div>
+      baside class="worker-help-card">
+        <span class="worker-help-mark" aria-hidden="true">♡</span>
+        <h2>Need urgent help?</h2>
+        <p>If you are in immediate danger, contact local emergency services or a trusted person near you first.</p>
+        <strong>SOS reporting does not replace local emergency services.</strong>
+      b/aside>
+    </section>
+
+    <section class="worker-form-section">
+      <div class="worker-form-intro">
+        <span class="section-kicker">CONFIDENTIAL WORKER REPORT</span>
+        <h2>Tell us what happened.</h2>
+        <p>Share only information needed to help us understand and respond. Fields marked * are required.</p>
+      </div>
+
+      <form class="worker-report-form" id="workerReportForm">
+        <div class="worker-form-grid">
+          <label>Worker ID *
+            <input name="workerId" type="text" autocomplete="off" placeholder="Your worker ID" required>
+          </label>
+          <label>Country of deployment *
+            <input name="country" type="text" autocomplete="country-name" placeholder="Country where you are working" required>
+          </label>
+          <label>Challenge category *
+            bselect name="category" required>
+              boption value="">Choose a categoryb/option>
+              boption>Delayed or unpaid salaryb/option>
+              boption>Contract concernb/option>
+              boption>Harassment or discriminationb/option>
+              boption>Abuse or personal safetyb/option>
+              boption>Unsafe working conditionsb/option>
+              boption>Accommodation or foodb/option>
+              boption>Restricted movement or passport concernb/option>
+              boption>Medical emergencyb/option>
+              boption>Other workplace challengeb/option>
+            b/select>
+          </label>
+          <label>Urgency level *
+            bselect name="urgency" id="reportUrgency" required>
+              boption value="">Choose urgencyb/option>
+              boption>Lowb/option>
+              boption>Mediumb/option>
+              boption>Highb/option>
+              boption value="Critical / Emergency SOS">Critical / Emergency SOSb/option>
+            b/select>
+          </label>
+          <p class="emergency-inline" id="emergencyNotice" hidden>For immediate danger, contact local emergency services now. This demonstration form is not monitored and does not replace emergency services.</p>
+          <label>Employer reference <span class="optional-label">Optional</span>
+            <input name="employerReference" type="text" placeholder="Company or employer name">
+          </label>
+          <label>When did this happen? <span class="optional-label">Optional</span>
+            <input name="incidentDate" type="date">
+          </label>
+          <label class="worker-wide">Describe the challenge *
+            btextarea name="description" rows="6" minlength="20" placeholder="Tell us what happened, where it happened, and what support you need." required>b/textarea>
+          </label>
+          <label class="worker-wide">Supporting files <span class="optional-label">Optional · images, audio or documents</span>
+            <input name="evidence" type="file" accept="image/*,audio/*,.pdf,.doc,.docx" multiple>
+            <small>Demo only: files remain in your browser and are not uploaded or saved.</small>
+          </label>
+          <label>Preferred way to contact you *
+            bselect name="contactMethod" required>
+              boption value="">Choose a contact methodb/option>
+              boption>Phone callb/option>
+              boption>SMSb/option>
+              boption>WhatsAppb/option>
+              boption>Emailb/option>
+            b/select>
+          </label>
+          <label>Safe contact details *
+            <input name="contactDetails" type="text" placeholder="Phone number or email" required>
+          </label>
+        </div>
+
+        <div class="location-consent">
+          <label class="consent-check">
+            <input id="locationConsent" type="checkbox">
+            <span>I consent to share my device location with the welfare team for this report. This is optional.</span>
+          </label>
+          <button type="button" class="location-button" id="locationButton" disabled>Attach my location</button>
+          <span id="locationStatus" role="status" aria-live="polite">Location has not been shared.</span>
+          <input type="hidden" name="location" id="reportLocation">
+        </div>
+
+        <label class="consent-check report-consent">
+          <input name="acknowledgement" type="checkbox" required>
+          <span>I understand this demonstration form does not securely send or save my report. I will contact Kens Global directly for real assistance.</span>
+        </label>
+
+        <div class="worker-form-actions">
+          <a class="worker-cancel" href="index.html#welfare">Cancel</a>
+          <button type="submit" class="btn">Prepare report <span aria-hidden="true">→</span></button>
+        </div>
+        <p class="worker-form-result" id="workerFormMessage" role="status" aria-live="polite"></p>
+      </form>
+
+      <p class="worker-privacy-note"><strong>Privacy:</strong> In the production platform, worker reports must only be available to assigned, authorized welfare personnel. Do not include highly sensitive details in this demo.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-top">
+        <div class="footer-identity">
+          <a class="footer-brand" href="index.html#top">Kens <span>Global</span></a>
+          <p>Recruit · Deploy · Support Worldwide</p>
+          <p class="footer-description">Connecting skilled Kenyan professionals with verified employers around the world.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Explore Kens Global">
+          <h2 class="footer-heading">Explore</h2>
+          <a href="jobs.html#jobs">Job opportunities</a>
+          <a href="index.html#cohorts">Talent cohorts</a>
+          <a href="index.html#hire">Hire talent</a>
+        </nav>
+        <nav class="footer-nav" aria-label="Company links">
+          <h2 class="footer-heading">Company</h2>
+          <a href="about.html">About Kens Global</a>
+          <a href="#top">Worker support</a>
+        </nav>
+        <div class="footer-contact">
+          <h2 class="footer-heading">Contact</h2>
+          <a href="mailto:info@kenswedglobal.com">info@kenswedglobal.com</a>
+          <a href="tel:+254700000000">+254 700 000 000</a>
+          <span>Kenya</span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Kens Global Workforce. All rights reserved.</span>
+        <a href="#top" class="back-to-top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+  <script src="java.js"></script>
+  <script src="worker.js"></script>
+</body>
+</html>

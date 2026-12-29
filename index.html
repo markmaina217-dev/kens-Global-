@@ -1,35 +1,101 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="auth-base-url" content="http://127.0.0.1:8000">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kenswed Global Talent Portal | International Workforce Deployment</title>
+    <title>Kens Global Talent Portal | International Workforce Deployment</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
-     <header>
-    <a class="brand" href="#top" aria-label="Kenswed Global home">
-      <img src="Kensed Global Workforce Logo.png" alt="Kenswed Global — Recruit, Deploy, Support Worldwide">
-    </a>
-    <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primaryNav">
-      <span></span><span></span><span></span>
-    </button>
-    <nav id="primaryNav" aria-label="Main navigation">
-      <a href="#about">About</a>
-      <a href="jobs.html">Jobs</a>
-      <a href="#cohorts">Talent</a>
-      <a href="#welfare">Worker Support</a>
-      <button class="nav-login" type="button" data-open-login>Log in</button>
-      <a class="nav-cta" href="dashboard.html">Go Live <span aria-hidden="true">→</span></a>
+  <header class="site-header">
+    <div class="header-utility" aria-label="Contact and service information">
+      <div class="utility-track">
+        <div class="utility-set">
+          <a href="mailto:info@kenswedglobal.com">info@kenswedglobal.com</a>
+          <a href="#welfare">Contact support</a>
+          <a href="tel:+254700000000">+254 700 000 000</a>
+          <span>Ethical recruitment. Verified employers.</span>
+          <span>NEA-licensed partners</span>
+        </div>
+        <div class="utility-set" aria-hidden="true" inert>
+          <a tabindex="-1" href="mailto:info@kenswedglobal.com">info@kenswedglobal.com</a>
+          <a tabindex="-1" href="#welfare">Contact support</a>
+          <a tabindex="-1" href="tel:+254700000000">+254 700 000 000</a>
+          <span>Ethical recruitment. Verified employers.</span>
+          <span>NEA-licensed partners</span>
+        </div>
+      </div>
+    </div>
+    <div class="header-main">
+      <a class="brand home-brand" href="#top" aria-label="Kens Global home">
+        <span class="home-brand-mark" aria-hidden="true">K</span>
+        <span class="home-brand-copy"><strong>KENS GLOBAL</strong><small>WORKFORCE</small></span>
+      </a>
+      <form class="header-search" id="headerSearch" role="search">
+        <label class="visually-hidden" for="headerSearchQuery">Search verified jobs, trades, or destination countries</label>
+        <input id="headerSearchQuery" name="q" type="search" placeholder="Search verified jobs, trades, or destination countries...">
+        <button type="submit">Search</button>
+      </form>
+      <div class="header-actions">
+        <a class="nav-login" href="http://127.0.0.1:8000/login" data-auth-path="/login">Log in</a>
+        <a class="header-hire" href="http://127.0.0.1:8000/register?role=employer" data-auth-path="/register?role=employer">Hire Talent</a>
+      </div>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primaryNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="header-nav" id="primaryNav" aria-label="Main navigation">
+      <div class="header-nav-track">
+        <div class="header-nav-set">
+          <a href="#top">Home</a>
+          <a href="about.html">About</a>
+          <a href="#jobs">All Opportunities</a>
+          
+          <a href="#cohorts">Verified Cohorts</a>
+          <a href="#cohorts">Construction &amp; Plumbing</a>
+          <a href="#cohorts">Solar &amp; Electrical</a>
+          <a href="#cohorts">Healthcare &amp; Caregiving</a>
+          <a href="#jobs">Hospitality</a>
+          <a href="#jobs">Germany</a>
+          <a href="#jobs">UAE &amp; Gulf</a>
+          <a href="#welfare">Worker Welfare</a>
+          <a href="#cohorts">Browse all trades <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="header-nav-set" aria-hidden="true" inert>
+          <a tabindex="-1" href="#top">Home</a>
+          <a tabindex="-1" href="about.html">About</a>
+          <a tabindex="-1" href="#jobs">All Opportunities</a>
+          
+          <a tabindex="-1" href="#cohorts">Verified Cohorts</a>
+          <a tabindex="-1" href="#cohorts">Construction &amp; Plumbing</a>
+          <a tabindex="-1" href="#cohorts">Solar &amp; Electrical</a>
+          <a tabindex="-1" href="#cohorts">Healthcare &amp; Caregiving</a>
+          <a tabindex="-1" href="#jobs">Hospitality</a>
+          <a tabindex="-1" href="#jobs">Germany</a>
+          <a tabindex="-1" href="#jobs">UAE &amp; Gulf</a>
+          <a tabindex="-1" href="#welfare">Worker Welfare</a>
+          <a tabindex="-1" href="#cohorts">Browse all trades <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
     </nav>
   </header>
-  <section class="video-hero" aria-label="Kenswed Global introduction">
-  <video class="video-hero-media" autoplay muted loop playsinline preload="auto" aria-label="Kenswed Global workforce introduction">
-    <source src="Kenswed_Global_Video_45s.mp4" type="video/mp4">
-    Your browser does not support embedded video. <a href="Kenswed_Global_Video_45s.mp4">Watch the Kenswed Global introduction</a>.
-  </video>
-  <div class="video-hero-shade"></div>
-</section><div class="impact-strip" aria-label="Talent portal overview">
+  <section class="hero home-hero" aria-label="Kens Global introduction">
+    <div class="hero-content">
+      <span class="eyebrow"><span class="eyebrow-dot"></span> KENS GLOBAL WORKFORCE</span>
+      <h1>Skilled talent.<br><span>Global opportunity.</span></h1>
+      <p>Connecting skilled Kenyan professionals with verified employers through ethical recruitment and dependable worker support.</p>
+      <div class="hero-actions"><a class="btn hero-primary-action" href="#jobs">Explore opportunities <span aria-hidden="true">→</span></a><a class="text-link hero-secondary-action" href="#hire">Hire skilled talent</a></div>
+      <div class="hero-note"><span class="note-check" aria-hidden="true">✓</span><span>Ethical recruitment. Accountable deployment. Ongoing support.</span></div>
+    </div>
+    <div class="hero-visual">
+      <iframe class="home-hero-mark" src="admin/kens-creative-mark-home-clean.html" title="Kens Global animated creative mark" allow="autoplay"></iframe>
+    </div>
+  </section>
+  <section class="creative-mark-section" aria-label="Kens Global creative mark">
+    <iframe class="creative-mark-frame" src="admin/kens-creative-mark.html" title="Kens Global creative mark presentation"></iframe>
+  </section>
+  <div class="impact-strip" aria-label="Talent portal overview">
     <div><strong>125</strong><span>Available graduates</span></div>
     <div><strong>04</strong><span>Specialist cohorts</span></div>
     <div><strong>03</strong><span>Clear hiring steps</span></div>
@@ -38,14 +104,14 @@
 
   <section id="about" class="about-section">
     <div class="about-copy">
-      <span class="section-kicker">ABOUT KENSWED GLOBAL</span>
+      <span class="section-kicker">ABOUT KENS GLOBAL</span>
       <h2>Recruitment built on<br><span>trust and accountability.</span></h2>
-      <p>We connect skilled people with verified employers through a transparent, ethical and security-led international recruitment process.</p>
-      <div class="value-grid">
-        <article><span>01</span><h3>Our mission</h3><p>To create safe, transparent routes for skilled talent to access verified global opportunities.</p></article>
-        <article><span>02</span><h3>Our vision</h3><p>A world where international workers are respected, protected and supported throughout their journey.</p></article>
-        <article><span>03</span><h3>Our commitment</h3><p>Ethical recruitment, accountable deployment and confidential welfare support.</p></article>
-      </div>
+      <p>We connect skilled Kenyan professionals with verified international employers through transparent recruitment and ongoing welfare support. Our approach protects workers while helping employers find dependable, job-ready talent.</p>
+    </div>
+    <div class="value-grid" aria-label="Our commitments">
+      <article><span>01</span><div><h3>Practical skills verification</h3><p>Trade-tested talent and clear credentials help employers assess candidates with confidence.</p></div></article>
+      <article><span>02</span><div><h3>Ethical recruitment</h3><p>Transparent recruitment connects skilled people with verified international employers.</p></div></article>
+      <article><span>03</span><div><h3>Ongoing worker support</h3><p>Confidential welfare support continues through deployment and throughout the worker journey.</p></div></article>
     </div>
   </section>
 
@@ -201,7 +267,7 @@
           <span class="process-number">02</span>
           <span class="process-icon" aria-hidden="true">✓</span>
           <h3>Assess and shortlist</h3>
-          <p>Arrange practical trade assessments at the Ngong campus or by live video, then identify candidates for your team.</p>
+          <p>Arrange in-person practical trade assessments in Kenya or by live video, then identify candidates for your team.</p>
         </article>
         <article class="process-card">
           <span class="process-number">03</span>
@@ -244,7 +310,7 @@
     <div class="faq-list">
         <details>
           <summary>Can we assess candidates before making a decision?</summary>
-          <p>Yes. Practical trade assessments can be arranged at the Kenswed campus in Ngong or through a live video evaluation.</p>
+          <p>Yes. In-person practical trade assessments can be arranged in Kenya or through a live video evaluation.</p>
         </details>
         <details>
           <summary>How are credentials and documents checked?</summary>
@@ -278,7 +344,28 @@
             <li><span>02</span> Role, skills and experience</li>
             <li><span>03</span> Team size and target start date</li>
           </ul>
-          <div class="partner-note"><span aria-hidden="true">i</span><p>International recruitment and deployment should be coordinated with appropriately licensed recruitment partners.</p></div>
+          <div class="hire-network" aria-hidden="true">
+            <div class="hire-network-orbit orbit-wide"><span></span></div>
+            <div class="hire-network-orbit orbit-close"><span></span></div>
+            <div class="hire-network-core">K</div>
+            <span class="hire-network-star star-one">✦</span>
+            <span class="hire-network-star star-two">✦</span>
+          </div>
+          <p class="hire-network-caption">Connecting skills with opportunity</p>
+          <div class="hire-route" aria-hidden="true">
+            <div class="hire-route-heading"><span></span> Skilled talent in motion</div>
+            <svg class="hire-route-map" viewBox="0 0 360 104" fill="none">
+              <path class="hire-route-track" d="M24 52H336" />
+              <path class="hire-route-arc" d="M24 52C93 4 267 4 336 52" />
+              <circle class="hire-route-node" cx="24" cy="52" r="7" />
+              <circle class="hire-route-node" cx="180" cy="20" r="6" />
+              <circle class="hire-route-node" cx="336" cy="52" r="7" />
+              <circle class="hire-route-pulse pulse-one" cx="24" cy="52" r="14" />
+              <circle class="hire-route-pulse pulse-two" cx="180" cy="20" r="13" />
+              <circle class="hire-route-pulse pulse-three" cx="336" cy="52" r="14" />
+            </svg>
+            <div class="hire-route-labels"><span>Kenya</span><span>Global opportunity</span></div>
+          </div>
         </aside>
         <div class="employer-box">
           <form id="recruitmentForm">
@@ -337,7 +424,7 @@
 
   <section id="contact" class="contact-section">
     <div>
-      <span class="section-kicker">CONTACT KENSWED GLOBAL</span>
+      <span class="section-kicker">CONTACT KENS GLOBAL</span>
       <h2>Start the conversation.</h2>
       <p>Speak with our recruitment, employer or candidate support teams.</p>
     </div>
@@ -348,37 +435,38 @@
     </div>
   </section>
 
-  <div class="portal-modal" id="portalModal" role="dialog" aria-modal="true" aria-labelledby="portalTitle" hidden>
-    <div class="portal-modal-backdrop" data-close-modal></div>
-    <div class="portal-panel">
-      <button class="modal-close" type="button" aria-label="Close portal" data-close-modal>×</button>
-      <span class="section-kicker">KENSWED GLOBAL PORTAL</span>
-      <h2 id="portalTitle">Welcome</h2>
-      <div class="portal-tabs" role="tablist">
-        <button type="button" class="active" data-portal-tab="login" role="tab">Log in</button>
-        <button type="button" data-portal-tab="candidate" role="tab">Candidate</button>
-        <button type="button" data-portal-tab="employer" role="tab">Employer</button>
-      </div>
-      <form id="portalForm" class="portal-form">
-        <div class="portal-fields">
-          <label class="employer-only" hidden>Company name<input name="company" type="text" autocomplete="organization"></label>
-          <label>Full name / account name<input name="name" type="text" autocomplete="name" required></label>
-          <label>Email address<input name="email" type="email" autocomplete="email" required></label>
-          <label class="password-field">Password<input name="password" type="password" autocomplete="current-password" minlength="8" required></label>
-          <p class="security-note">Demo interface only. Authentication, MFA and secure backend services require configuration.</p>
+    <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-top">
+        <div class="footer-identity">
+          <a class="footer-brand" href="#top">Kens <span>Global</span></a>
+          <p>Recruit · Deploy · Support Worldwide</p>
+          <p class="footer-description">Connecting skilled Kenyan professionals with verified employers around the world.</p>
         </div>
-        <button type="submit" class="btn" id="portalSubmit">Continue <span aria-hidden="true">→</span></button>
-        <p id="portalMessage" role="status" aria-live="polite"></p>
-      </form>
+        <nav class="footer-nav" aria-label="Explore Kens Global">
+          <h2 class="footer-heading">Explore</h2>
+          <a href="#jobs">Job opportunities</a>
+          <a href="#cohorts">Talent cohorts</a>
+          <a href="#hire">Hire talent</a>
+        </nav>
+        <nav class="footer-nav" aria-label="Company links">
+          <h2 class="footer-heading">Company</h2>
+          <a href="about.html">About Kens Global</a>
+          
+          <a href="worker.html">Worker support</a>
+        </nav>
+        <div class="footer-contact">
+          <h2 class="footer-heading">Contact</h2>
+          <a href="mailto:info@kenswedglobal.com">info@kenswedglobal.com</a>
+          <a href="tel:+254700000000">+254 700 000 000</a>
+          <span>Kenya</span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Kens Global Workforce. All rights reserved.</span>
+        <a href="#top" class="back-to-top">Back to top</a>
+      </div>
     </div>
-  </div>
-
-  <footer>
-    <a class="footer-brand" href="#top">Kenswed <span>Global</span></a>
-    <p>Recruit · Deploy · Support Worldwide</p>
-    <a class="footer-link" href="#cohorts">Explore cohorts</a>
-    <a class="footer-link" href="dashboard.html">Go Live dashboard</a>
-    <a href="#top" class="back-to-top">Back to top ↑</a>
   </footer>
   <script src="java.js"></script>
 </body> 

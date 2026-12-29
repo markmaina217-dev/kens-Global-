@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kens Global Workforce: Creative Mark</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F7F8FA;color:#0F172A;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:16px}
+#k{max-width:1120px;margin:auto}
+#stage{display:grid;border:1px solid #E2E8F0;border-radius:8px;overflow:hidden;background-color:#F7F8FA;background-image:linear-gradient(rgba(15,23,42,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.035) 1px,transparent 1px);background-size:48px 48px}
+.s{grid-area:1/1;visibility:hidden;min-height:600px;padding:40px 6%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:16px}
+.s.on{visibility:visible}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,6vw,64px);line-height:1.08}h2{font-size:clamp(22px,3.2vw,34px);line-height:1.2}h3{font-size:18px}
+.g{color:#B77905}.m{color:#64748B;max-width:40em}
+.in{animation:up .7s var(--d,0s) both ease-out}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.draw{stroke-dasharray:1;animation:draw 1.2s var(--d,0s) both ease-in-out}
+@keyframes draw{from{stroke-dashoffset:1;fill-opacity:0}60%{fill-opacity:0}to{stroke-dashoffset:0}}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.grid{display:grid;gap:14px;width:100%;grid-template-columns:repeat(3,1fr)}
+.four{grid-template-columns:repeat(4,1fr)}
+.c{border:1px solid #E2E8F0;border-radius:6px;padding:16px;background:#FFFFFF;color:#475569;transition:border-color .2s,translate .2s}
+.c b,.c h3{color:#0F172A}.c:hover,.c:focus{border-color:#E5A922;translate:0 -4px;outline:none}
+.n{font-size:clamp(34px,6vw,64px);font-weight:700;font-variant-numeric:tabular-nums}
+.btn{padding:12px 24px;border-radius:99px;font-weight:700;text-decoration:none;color:#0F172A;border:1px solid #CBD5E1;background:rgba(255,255,255,.75)}
+.btn.p{background:#E5A922;border-color:#E5A922;color:#0F172A}
+button{font:inherit;color:#0F172A;background:rgba(255,255,255,.8);border:1px solid #CBD5E1;border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer}
+button[aria-current=true]{border-color:#B77905;color:#8A5A00}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+#seek{flex:1;min-width:160px;accent-color:#E5A922}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.four{grid-template-columns:1fr 1fr}.arcs{display:none}}
+@media(prefers-reduced-motion:reduce){.in,.draw{animation:none}}
+</style></head><body>
+<div id="k">
+<div id="stage">
+
+<section class="s">
+<svg width="120" height="120" viewBox="0 0 64 64" role="img" aria-label="Kens monogram" stroke-width=".8">
+<path class="draw" pathLength="1" fill="#0F172A" stroke="#0F172A" d="M10 8h11v48H10zM21 38 43.5 15.5 36 8h20v20l-7.5-7.5L21 48z"/>
+<path class="draw" style="--d:.8s" pathLength="1" fill="#E5A922" stroke="#E5A922" d="M28 44l8-8 20 20H40z"/></svg>
+<p class="g in" style="--d:1.2s">• KENS GLOBAL WORKFORCE</p>
+<h1><span class="in" style="--d:1.6s;display:block">Skilled talent.</span><span class="g in" style="--d:2s;display:block">Global opportunity.</span></h1>
+<p class="m in" style="--d:2.5s">Connecting skilled Kenyan professionals with verified employers through ethical recruitment and dependable worker support.</p>
+<div class="row in" style="--d:3s"><a class="btn p" href="index.html#jobs">Explore opportunities →</a><a class="btn" href="index.html#hire">Hire skilled talent</a></div>
+<p class="m in" style="--d:3.4s">✓ Ethical recruitment. Accountable deployment. Ongoing support.</p>
+</section>
+
+<section class="s">
+<h2 class="in">Recruitment built on trust and accountability.</h2>
+<div class="grid">
+<div class="in" style="--d:.3s"><div class="n" data-n="125">125</div><p class="m">Available graduates</p></div>
+<div class="in" style="--d:.5s"><div class="n g" data-n="4">04</div><p class="m">Specialist cohorts</p></div>
+<div class="in" style="--d:.7s"><div class="n" data-n="3">03</div><p class="m">Clear hiring steps</p></div>
+</div>
+<div class="grid">
+<div class="in" style="--d:1.6s"><div class="c" tabindex="0"><span class="g">✓</span> <b>Practical skills verification</b></div></div>
+<div class="in" style="--d:2s"><div class="c" tabindex="0"><span class="g">✓</span> <b>Ethical recruitment</b></div></div>
+<div class="in" style="--d:2.4s"><div class="c" tabindex="0"><span class="g">✓</span> <b>Ongoing worker support</b></div></div>
+</div>
+</section>
+
+<section class="s">
+<h2 class="in">Trade-tested talent, from Kenya to global markets</h2>
+<p class="c in" style="--d:.3s">Kenya</p>
+<svg class="arcs" viewBox="0 0 800 80" width="100%" fill="none" stroke="#E5A922" stroke-width="2" aria-hidden="true" style="margin:-14px 0">
+<path class="draw" style="--d:.6s" pathLength="1" d="M400 2Q100 5 100 78"/><path class="draw" style="--d:1.1s" pathLength="1" d="M400 2Q300 20 300 78"/><path class="draw" style="--d:1.6s" pathLength="1" d="M400 2Q500 20 500 78"/><path class="draw" style="--d:2.1s" pathLength="1" d="M400 2Q700 5 700 78"/></svg>
+<div class="grid four">
+<div class="in" style="--d:1.4s"><div class="c" tabindex="0"><h3>UAE</h3>Construction · Energy · Hospitality</div></div>
+<div class="in" style="--d:1.9s"><div class="c" tabindex="0"><h3>Saudi Arabia</h3>Construction · Industrial Services</div></div>
+<div class="in" style="--d:2.4s"><div class="c" tabindex="0"><h3>Qatar</h3>Healthcare · Construction · Hospitality</div></div>
+<div class="in" style="--d:2.9s"><div class="c" tabindex="0"><h3>Germany</h3>Skilled Trades · Manufacturing</div></div>
+</div>
+<div class="row in" style="--d:3.4s"><span class="c" tabindex="0">Plumbing &amp; Pipefitting <b class="g">35</b></span><span class="c" tabindex="0">Painting &amp; Interior Decoration <b class="g">28</b></span><span class="c" tabindex="0">Solar Hybrid &amp; Electrical <b class="g">22</b></span><span class="c" tabindex="0">Certified Healthcare Caregivers <b class="g">40</b></span></div>
+</section>
+
+<section class="s">
+<h2 class="in">From brief to placement</h2>
+<svg width="100%" height="8" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path class="draw" style="--d:.4s;animation-duration:3.6s;filter:drop-shadow(0 0 3px #E5A922)" pathLength="1" d="M0 4H100" stroke="#E5A922" stroke-width="3"/></svg>
+<div class="grid">
+<div class="in" style="--d:.6s"><div class="c" tabindex="0"><p class="n g">01</p><h3>Share your requirements</h3>Role, destination, team size &amp; start date</div></div>
+<div class="in" style="--d:2s"><div class="c" tabindex="0"><p class="n g">02</p><h3>Assess and shortlist</h3>In-person practical trade assessments in Kenya or live video</div></div>
+<div class="in" style="--d:3.4s"><div class="c" tabindex="0"><p class="n g">03</p><h3>Coordinate deployment</h3>NEA-licensed partners, contracts, orientation &amp; travel</div></div>
+</div>
+</section>
+
+<section class="s">
+<div id="care" style="display:contents">
+<svg class="in" width="110" height="110" viewBox="0 0 64 64" fill="none" stroke="#E5A922" stroke-width="3" aria-hidden="true"><path class="draw" pathLength="1" d="M32 4 56 13v18c0 15-10 24-24 29C18 55 8 46 8 31V13zM21 32l8 8 15-16"/></svg>
+<h2 class="in" style="--d:.4s">Worker welfare, handled with care</h2>
+<p class="m in" style="--d:.8s">Confidential reporting, clear case follow-up, and strict privacy.</p>
+</div>
+<div id="end" style="display:none;flex-direction:column;align-items:center;gap:18px">
+<svg width="100" height="100" viewBox="0 0 64 64" aria-hidden="true"><path fill="#0F172A" d="M10 8h11v48H10zM21 38 43.5 15.5 36 8h20v20l-7.5-7.5L21 48z"/><path fill="#E5A922" d="M28 44l8-8 20 20H40z"/></svg>
+<h2>Kens Global Workforce</h2><p class="g">Recruit · Deploy · Support Worldwide</p>
+<div class="row"><a class="btn p" href="index.html#jobs">Explore opportunities →</a><a class="btn" href="index.html#hire">Hire skilled talent</a></div>
+<button id="again">↻ Replay 30s Mark</button>
+</div>
+</section>
+</div>
+
+<div class="bar"><button id="play">Play</button><button id="replay">Replay</button><button id="sound" aria-pressed="false">Unmute chimes</button><input id="seek" type="range" min="0" max="30" step="0.01" value="0" aria-label="Timeline"><span id="time" style="font-variant-numeric:tabular-nums"></span></div>
+<nav class="bar" id="chap" aria-label="Chapters"></nav>
+</div>
+<script>
+(()=>{
+const $=i=>document.getElementById(i),S=[...document.querySelectorAll('#k .s')];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let t=0,on=true,last=0,cur=-1,ac=null,muted=true;
+const chips=['01 Brand Mark','02 Verified Talent','03 Global Reach','04 Ethical Process','05 Worker Welfare'].map((n,i)=>{
+  const b=document.createElement('button');b.textContent=n;b.onclick=()=>{t=i*6+(still?5:0);on=!still;cur=-1};$('chap').append(b);return b});
+function chime(i){
+  if(muted||!ac)return;
+  [1,1.5].forEach((r,j)=>{const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+j*.12;
+    o.frequency.value=[523,587,659,784,880][i]*r;g.gain.setValueAtTime(.12,s);g.gain.exponentialRampToValueAtTime(.001,s+.9);
+    o.connect(g).connect(ac.destination);o.start(s);o.stop(s+1)});
+}
+function draw(){
+  const i=Math.min(4,Math.floor(t/6)),local=t-i*6,finale=i===4&&local>=3;
+  if(i!==cur){cur=i;S.forEach((s,j)=>s.classList.toggle('on',j===i));chips.forEach((c,j)=>c.setAttribute('aria-current',j===i));if(on)chime(i)}
+  $('care').style.display=finale?'none':'contents';$('end').style.display=finale?'flex':'none';
+  $('end').style.opacity=still?1:Math.min(1,(local-3)/.6);
+  S[i].getAnimations({subtree:true}).forEach(a=>{if(a.animationName){a.pause();a.currentTime=local*1000}});
+  S[1].querySelectorAll('[data-n]').forEach(e=>{const p=still?1:i===1?Math.min(1,local/2.2):0;e.textContent=String(Math.round(e.dataset.n*p)).padStart(2,'0')});
+  $('seek').value=t;$('time').textContent=`00:${String(Math.floor(t)).padStart(2,'0')} / 00:30`;
+  $('play').textContent=on?'Pause':'Play';
+}
+function tick(now){if(on&&last){t=Math.min(30,t+Math.min(.1,(now-last)/1000));if(t>=30){t=0;cur=-1}}last=now;draw();requestAnimationFrame(tick)}
+const restart=()=>{t=0;on=true;cur=-1};
+$('play').onclick=()=>{if(t>=30)restart();else on=!on};
+$('replay').onclick=$('again').onclick=restart;
+$('seek').oninput=e=>{t=+e.target.value;on=false};
+$('sound').onclick=e=>{muted=!muted;ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();e.target.textContent=muted?'Unmute chimes':'Mute chimes';e.target.setAttribute('aria-pressed',!muted);chime(Math.max(0,cur))};
+requestAnimationFrame(tick);
+})();
+</script>
+<script>document.addEventListener("contextmenu", (event) => event.preventDefault());</script></body></html>
